@@ -1,0 +1,26 @@
+
+MARWAL SMART ERP - validation report
+
+Build:
+  npm.cmd run build          PASS
+  node --check server.js     PASS
+  node --check public/app.js PASS
+
+Automated:
+  npm.cmd test               PASS
+  Public records API, persistence, search and duplicate-reference behavior verified.
+
+Live browser smoke checks:
+  Desktop dashboard and sidebar navigation      PASS
+  All record-type options in create dialog      PASS
+  Record creation and live dashboard refresh    PASS
+  Delete confirmation and cancel path           PASS
+  Reports & analytics view                      PASS
+  Ctrl+K command palette and Escape close        PASS
+  390px mobile viewport, no horizontal overflow PASS
+  Mobile drawer open/backdrop close              PASS
+
+Data protection:
+  Existing SQLite schema and records preserved.
+  No login or sign-up flow is enabled.
+

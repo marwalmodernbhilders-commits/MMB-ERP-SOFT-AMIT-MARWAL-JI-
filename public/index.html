@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Marwal Modern Builders | Smart ERP</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">MMB</span>
+          <span class="brand-copy">
+            <strong>MARWAL</strong>
+            <small>MODERN BUILDERS</small>
+          </span>
+        </div>
+        <button id="sidebarCollapse" class="icon-button sidebar-collapse" type="button" aria-label="Collapse navigation" title="Collapse navigation">
+          <span data-icon="panel-left"></span>
+        </button>
+      </div>
+
+      <button id="workspaceSwitcher" class="workspace-switcher" type="button" aria-label="Current workspace">
+        <span class="workspace-avatar">M</span>
+        <span class="workspace-copy"><strong>Marwal HQ</strong><small>Construction operations</small></span>
+        <span class="workspace-chevron" data-icon="chevron-down"></span>
+      </button>
+
+      <nav id="nav" class="nav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-status">
+          <span class="status-dot"></span>
+          <span><strong>Workspace online</strong><small>Local data connection</small></span>
+        </div>
+        <button id="helpButton" class="help-link" type="button">
+          <span data-icon="life-buoy"></span>
+          Help & shortcuts
+          <kbd>?</kbd>
+        </button>
+        <div class="sidebar-meta">SMART ERP <span>V2.0</span></div>
+      </div>
+    </aside>
+
+    <div id="mobileBackdrop" class="mobile-backdrop" hidden></div>
+
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenu" class="icon-button mobile-menu" type="button" aria-label="Open navigation">
+            <span data-icon="menu"></span>
+          </button>
+          <div class="breadcrumbs">
+            <span class="breadcrumb-muted">Workspace</span>
+            <span class="breadcrumb-separator" data-icon="chevron-right"></span>
+            <strong id="breadcrumbCurrent">Dashboard</strong>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="global-search">
+            <span data-icon="search"></span>
+            <input id="search" type="search" placeholder="Search anything..." aria-label="Search records">
+            <kbd>Ctrl K</kbd>
+          </div>
+          <button id="notificationButton" class="icon-button notification-button" type="button" aria-label="Open notifications" title="Notifications">
+            <span data-icon="bell"></span>
+            <span id="notificationCount" class="notification-count" hidden>0</span>
+          </button>
+          <button id="quickCreate" class="button button-primary" type="button">
+            <span data-icon="plus"></span>
+            New record
+            <span class="button-shortcut">N</span>
+          </button>
+          <div class="profile-menu">
+            <button id="profileButton" class="profile-button" type="button" aria-expanded="false">
+              <span class="profile-avatar">MB</span>
+              <span class="profile-copy"><strong>Marwal team</strong><small>Open workspace</small></span>
+              <span data-icon="chevron-down"></span>
+            </button>
+            <div id="profilePopover" class="popover profile-popover" hidden>
+              <div class="popover-heading">Workspace access</div>
+              <p>Authentication is disabled for this local workspace.</p>
+              <button id="profileSettings" class="popover-action" type="button"><span data-icon="settings"></span>Workspace settings</button>
+              <button id="profileClose" class="popover-action" type="button"><span data-icon="log-out"></span>Close menu</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="main-scroll">
+        <main id="mainContent">
+          <div id="appView" aria-live="polite"></div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <div id="notificationPanel" class="floating-panel notification-panel" hidden>
+    <div class="floating-panel-header">
+      <div><strong>Notifications</strong><small id="notificationSubtitle">Live workspace alerts</small></div>
+      <button id="closeNotifications" class="icon-button" type="button" aria-label="Close notifications"><span data-icon="x"></span></button>
+    </div>
+    <div id="notificationList" class="notification-list"></div>
+  </div>
+
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <dialog id="editorDialog" class="modal-dialog">
+    <form id="recordForm" method="dialog">
+      <div class="modal-header">
+        <div><span class="eyebrow">RECORD WORKSPACE</span><h2 id="formTitle">New record</h2><p id="formSubtitle">Create a structured business record.</p></div>
+        <button id="closeEditor" class="icon-button" type="button" aria-label="Close record form"><span data-icon="x"></span></button>
+      </div>
+      <input type="hidden" name="id">
+      <div class="form-grid">
+        <label class="field" data-form-field="kind"><span>Record type</span><select name="kind" required></select></label>
+        <label class="field field-wide" data-form-field="name"><span data-field-label="name">Name / description</span><input name="name" required autocomplete="off" placeholder="e.g. Riverside Residency phase 2"></label>
+        <label class="field" data-form-field="client"><span data-field-label="client">Client</span><select name="client"></select></label>
+        <label class="field" data-form-field="project"><span data-field-label="project">Project</span><select name="project"></select></label>
+        <label class="field" data-form-field="site"><span data-field-label="site">Site</span><select name="site"></select></label>
+        <label class="field" data-form-field="amount"><span data-field-label="amount">Amount (INR)</span><input name="amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+        <label class="field" data-form-field="date"><span data-field-label="date">Date</span><input name="date" type="date" required></label>
+        <label class="field" data-form-field="status"><span data-field-label="status">Status</span><select name="status"></select></label>
+        <label class="field" data-form-field="ref"><span data-field-label="ref">Reference</span><input name="ref" autocomplete="off" placeholder="Automatic if blank"></label>
+        <label class="field field-wide" data-form-field="notes"><span data-field-label="notes">Notes</span><textarea name="notes" rows="4" placeholder="Add context, next steps or site notes..."></textarea></label>
+      </div>
+      <p id="formError" class="form-error" role="alert"></p>
+      <div class="modal-footer">
+        <button id="cancelEditor" class="button button-ghost" type="button">Cancel</button>
+        <button class="button button-primary" type="submit"><span data-icon="check"></span>Save record</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="commandDialog" class="command-dialog">
+    <div class="command-header">
+      <span data-icon="search"></span>
+      <input id="commandInput" type="search" placeholder="Jump to a module or action..." aria-label="Command palette">
+      <kbd>Esc</kbd>
+    </div>
+    <div id="commandList" class="command-list"></div>
+  </dialog>
+
+  <dialog id="confirmDialog" class="confirm-dialog">
+    <div class="confirm-icon"><span data-icon="trash-2"></span></div>
+    <h2 id="confirmTitle">Delete this record?</h2>
+    <p id="confirmMessage">This action cannot be undone.</p>
+    <div class="modal-footer">
+      <button id="confirmCancel" class="button button-ghost" type="button">Cancel</button>
+      <button id="confirmAccept" class="button button-danger" type="button">Delete record</button>
+    </div>
+  </dialog>
+
+  <noscript><div class="noscript-message">Marwal Smart ERP needs JavaScript enabled to run the workspace.</div></noscript>
+  <script src="/app.js"></script>
+</body>
+</html>
+

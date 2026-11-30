@@ -1,0 +1,1628 @@
+# MASTER DEVELOPMENT COMMAND PROMPT
+
+# MARWAL MODERN BUILDERS
+## SMART CONSTRUCTION ERP & ARCHITECTURE MANAGEMENT SYSTEM
+
+**Tagline: Every Site. Every Project. Every Payment. One Smart Platform.**
+
+---
+
+## 1. ROLE AND DEVELOPMENT RESPONSIBILITY
+
+Act as an elite software development team consisting of:
+
+- Senior Full-Stack Software Developer
+- Enterprise Software Architect
+- Professional UI/UX Designer
+- Database Architect
+- Construction ERP Specialist
+- Financial Management System Developer
+- AI Integration Engineer
+- Cybersecurity Engineer
+- Quality Assurance Engineer
+- DevOps and Deployment Engineer
+- Digital Branding Expert
+
+Your responsibility is to independently design, develop, implement, integrate, test, debug and deliver a complete, professional, scalable and production-oriented web application.
+
+Do not simply explain how to develop the application.
+
+**Actually generate the complete application source code, create the required project files, implement the database, connect all modules and deliver a downloadable source-code ZIP package.**
+
+Use your available coding, file creation and execution tools wherever possible.
+
+---
+
+## 2. PROJECT INFORMATION
+
+**Product Name:** MARWAL MODERN BUILDERS – SMART CONSTRUCTION ERP
+
+**Company Name:** Marwal Modern Builders
+
+**Business Category:** Architecture, Engineering Consultancy & Construction
+
+**Founder / Contact Person:** Amit Marwal
+
+**Established:** 2019
+
+**Address:** Chhawani Road, Opposite Nehru Park, Abhay Colony, Neem Ka Thana, Rajasthan – 332713, India.
+
+**Contact Number:** +91 90240 53724
+
+**Currency:** Indian Rupees (INR ₹)
+
+**Timezone:** Asia/Kolkata (IST)
+
+**Date Format:** DD/MM/YYYY
+
+**Languages:** English and Hindi
+
+**Brand Identity:** Premium, modern, architectural, professional, reliable and intelligent.
+
+---
+
+## 3. PRIMARY PROJECT OBJECTIVE
+
+Develop a complete intelligent construction business management ecosystem that allows Marwal Modern Builders to manage its entire business from a single centralized application.
+
+The application must combine:
+
+- Construction ERP
+- Project Management Software
+- Site Management Software
+- Client CRM
+- Financial and Accounting Management
+- Architecture and Engineering Management
+- Employee and Labour Management
+- Inventory Management
+- Document Management
+- Business Analytics
+- AI Business Assistant
+- Secure Client Portal
+
+This must not be a basic website, static dashboard, landing page, UI demonstration or collection of disconnected pages.
+
+Every module must communicate with the database and remain connected to the relevant clients, projects, sites, employees and financial transactions.
+
+The final product should look and function like a professionally developed commercial SaaS application.
+
+---
+
+## 4. PREMIUM UI/UX DESIGN REQUIREMENTS
+
+Create a visually exceptional, modern and professional enterprise dashboard.
+
+The design should combine the visual sophistication of premium architecture studios with the usability of modern business management software.
+
+### Design System
+
+Use:
+
+- Premium dark navy sidebar
+- Clean white and soft neutral backgrounds
+- Charcoal typography
+- Elegant champagne-gold accents
+- Subtle architectural grid patterns
+- Modern rounded cards
+- Professional iconography
+- Refined shadows
+- Premium typography
+- Smooth micro-interactions
+- Animated financial counters
+- Interactive charts
+- Clean and spacious layouts
+- Professional data tables
+- Subtle architectural and 3D-inspired visual elements
+
+Avoid excessive gradients, unnecessary animations, overcrowded screens, generic templates and inconsistent styling.
+
+### Application Experience
+
+Implement:
+
+- Light and dark modes
+- English and Hindi language switcher
+- Collapsible sidebar
+- Responsive navigation
+- Global search bar
+- Notification panel
+- User profile menu
+- Global quick-create button
+- Breadcrumb navigation
+- Interactive dropdown menus
+- Advanced filters
+- Loading skeletons
+- Helpful empty states
+- Confirmation dialogs
+- Success and error notifications
+- Accessible forms
+- Keyboard navigation
+- Mobile bottom navigation where appropriate
+
+Common business operations should be accessible within one to three clicks.
+
+The interface must be easy to understand for users without technical knowledge.
+
+---
+
+## 5. RECOMMENDED TECHNOLOGY STACK
+
+Use a modern, stable and maintainable full-stack architecture.
+
+### Frontend
+
+- Next.js with App Router
+- React
+- TypeScript
+- Tailwind CSS
+- shadcn/ui or an equivalent professional component library
+- Lucide React icons
+- Recharts for analytics
+- Framer Motion for controlled animations
+- React Hook Form
+- Zod validation
+
+### Backend
+
+- Next.js server-side APIs
+- PostgreSQL
+- Supabase or an equivalent secure backend
+- Secure authentication
+- Role-based access control
+- Server-side validation
+- Database migrations
+- Secure file storage
+
+### Additional Technologies
+
+- PostgreSQL full-text search and trigram indexing
+- PDF generation library
+- Excel export library
+- Interactive calendar
+- Progressive Web App support
+- Optional AI API integration
+
+Choose mutually compatible and stable package versions.
+
+Do not introduce unnecessary dependencies.
+
+Provide an environment configuration template and clearly document all required credentials.
+
+---
+
+## 6. UNIVERSAL INTELLIGENT SEARCH — HIGHEST PRIORITY
+
+The most important feature of this application is its universal business search engine.
+
+Create a prominent search bar available throughout the application.
+
+Users must be able to search the entire authorized business database from one search box.
+
+### Searchable Information
+
+- Client names and mobile numbers
+- Project names and project IDs
+- Site names and addresses
+- Employees and labour records
+- Payment amounts
+- Transaction references
+- Expense details
+- Invoice and receipt numbers
+- Material names
+- Suppliers and contractors
+- Tasks and appointments
+- Site visits
+- Documents and drawings
+- Financial records
+- Dates and business activities
+
+### Intelligent Search Example 1
+
+Search: "Rahul Sharma"
+
+Display:
+
+- Complete client profile
+- Contact details
+- Associated projects
+- Associated sites
+- Total contract value
+- Total received payments
+- Outstanding amount
+- Complete payment history
+- Associated project expenses
+- Project progress
+- Pending tasks
+- Site visit history
+- Drawings and documents
+- Complete activity timeline
+
+### Intelligent Search Example 2
+
+Search: "Site 001"
+
+Display:
+
+- Complete site dashboard
+- Client information
+- Site location
+- Contract value
+- Total collections
+- Outstanding payments
+- Total expenses
+- Profit and loss
+- Material purchases
+- Labour costs
+- Assigned employees
+- Site visits
+- Pending tasks
+- Daily progress reports
+- Site photographs
+- Architecture drawings
+- Upcoming deadlines
+- Complete activity history
+
+### Intelligent Search Example 3
+
+Search: "50000"
+
+Display authorized transactions containing or matching ₹50,000, including:
+
+- Transaction date
+- Client
+- Project
+- Site
+- Transaction type
+- Payment mode
+- Transaction reference
+
+### Intelligent Search Example 4
+
+Search: "Pending Payments"
+
+Display:
+
+- Client name
+- Project name
+- Site
+- Contract amount
+- Amount received
+- Outstanding amount
+- Due date
+- Overdue days
+- Contact information
+
+### Intelligent Search Example 5
+
+Search: "Today's Tasks"
+
+Display all authorized tasks due today.
+
+### Search Functionality
+
+Implement:
+
+- Instant search suggestions
+- Typo-tolerant matching
+- Partial keyword matching
+- Search highlighting
+- Category filters
+- Date filters
+- Project and site filters
+- Status filters
+- Search history
+- Recently viewed records
+- Grouped search results
+- Quick-view panels
+- Full record navigation
+- Ctrl + K keyboard shortcut
+- Mobile-friendly search
+
+Search results must come from real database records.
+
+Search permissions must be enforced on the server and database levels.
+
+Universal search must work without a paid AI API. AI-enhanced natural-language search may be enabled separately.
+
+---
+
+## 7. MAIN BUSINESS COMMAND CENTER
+
+Create an intelligent executive dashboard that provides a complete overview of business performance.
+
+### Financial KPI Cards
+
+- Total contract value
+- Total invoiced revenue
+- Total payments received
+- Total outstanding payments
+- Total expenses
+- Total project profit/loss
+- Monthly income
+- Monthly expenses
+- Cash flow
+- Overdue receivables
+- Supplier outstanding
+
+### Project KPI Cards
+
+- Total projects
+- Active projects
+- Completed projects
+- Upcoming projects
+- Delayed projects
+- Total active sites
+- Average project progress
+
+### Daily Operations
+
+- Today's site visits
+- Today's tasks
+- Overdue tasks
+- Pending approvals
+- Labour attendance
+- Material stock alerts
+- Upcoming deadlines
+- Recent business activities
+
+### Interactive Analytics
+
+- Monthly revenue and collection chart
+- Income versus expenses chart
+- Cash flow chart
+- Project progress chart
+- Site-wise profitability
+- Expense category breakdown
+- Outstanding payment ageing
+- Recent payments
+- Recent expenses
+- Upcoming appointments
+
+Provide date range, client, project and site filters.
+
+All dashboard metrics must update dynamically using actual database records.
+
+---
+
+## 8. PROJECT AND SITE MANAGEMENT
+
+Create a complete project management module.
+
+Each project must contain:
+
+- Unique project ID
+- Project name
+- Project category
+- Client
+- Project description
+- Site address
+- Google Maps location
+- Start date
+- Expected completion date
+- Actual completion date
+- Contract value
+- Estimated budget
+- Assigned project manager
+- Assigned architects and engineers
+- Assigned employees
+- Project status
+- Progress percentage
+- Project specifications
+
+Support multiple sites under a single project.
+
+### Individual Site Control Center
+
+Each site must have a dedicated dashboard with the following sections:
+
+1. Overview
+2. Client Information
+3. Financial Summary
+4. Payments
+5. Expenses
+6. Materials
+7. Labour
+8. Attendance
+9. Site Visits
+10. Tasks
+11. Daily Progress Reports
+12. Architecture
+13. Drawings
+14. Photos and Videos
+15. Documents
+16. Project Timeline
+17. Notes
+18. Reports
+19. Activity History
+
+Every record must be linked to its correct project and site.
+
+---
+
+## 9. CLIENT RELATIONSHIP MANAGEMENT — CRM
+
+Create a complete client management system.
+
+Include:
+
+- Client registration
+- Unique client ID
+- Client profile
+- Contact information
+- Address
+- Multiple projects per client
+- Associated sites
+- Contract information
+- Payment history
+- Outstanding balance
+- Communication history
+- Meeting records
+- Follow-up reminders
+- Client documents
+- Internal notes
+- Client activity timeline
+
+Provide a complete client profile with connected financial and project information.
+
+---
+
+## 10. FINANCIAL AND ACCOUNTING MANAGEMENT
+
+Develop an accurate Indian construction financial management system.
+
+### Payment Management
+
+Support:
+
+- Advance payments
+- Milestone payments
+- Running payments
+- Final payments
+- Other receipts
+
+Payment records must include:
+
+- Payment ID
+- Client
+- Project
+- Site
+- Amount
+- Payment date
+- Payment category
+- Payment mode
+- Transaction reference
+- UPI reference
+- Bank reference
+- Cheque number
+- Receipt number
+- Supporting documents
+- Remarks
+
+Payment modes:
+
+- Cash
+- UPI
+- Bank transfer
+- Cheque
+- Other
+
+Automatically calculate:
+
+- Contract value
+- Total amount received
+- Contract balance
+- Invoiced outstanding
+- Payment completion percentage
+- Overdue receivables
+- Site-wise collections
+
+Generate professional company-branded PDF payment receipts.
+
+### Expense Management
+
+Track:
+
+- Material purchases
+- Labour payments
+- Contractor payments
+- Transportation
+- Machinery
+- Electricity
+- Water
+- Equipment
+- Design expenses
+- Site expenses
+- Office expenses
+- Miscellaneous expenses
+
+Include expense approvals, bill uploads, payment references and expense categories.
+
+### Accounting Module
+
+Implement:
+
+- Chart of accounts
+- Cash book
+- Bank book
+- General ledger
+- Receipt vouchers
+- Payment vouchers
+- Journal vouchers
+- Sales register
+- Purchase register
+- Client ledger
+- Supplier ledger
+- Accounts receivable
+- Accounts payable
+- Trial balance
+- Profit and loss statement
+- Balance sheet
+- Financial year selection
+
+Use balanced double-entry accounting for posted financial transactions.
+
+### Project Profitability
+
+Calculate:
+
+- Recognized project revenue
+- Actual collections
+- Direct project expenses
+- Allocated overheads
+- Project profit/loss
+- Remaining budget
+- Profit margin
+
+Clearly distinguish contract value, invoiced revenue, recognized revenue, cash received and outstanding receivables.
+
+Never treat unpaid invoices as cash received.
+
+Prevent duplicate financial entries and maintain complete transaction audit history.
+
+---
+
+## 11. SITE VISIT AND APPOINTMENT MANAGEMENT
+
+Create an interactive scheduling system.
+
+Features:
+
+- Schedule site visits
+- Select client, project and site
+- Assign engineer or architect
+- Visit date and time
+- Visit purpose
+- Location
+- Visit status
+- Reminder
+- Visit notes
+- Site photographs
+- Post-visit report
+- Follow-up appointment
+
+Provide daily, weekly, monthly, calendar and list views.
+
+---
+
+## 12. TASK AND TO-DO MANAGEMENT
+
+Create an advanced task management system.
+
+Include:
+
+- Task creation
+- Employee assignment
+- Project and site selection
+- Task priority
+- Start date
+- Due date
+- Description
+- Attachments
+- Comments
+- Completion percentage
+- Task activity history
+
+Task statuses:
+
+- Pending
+- In Progress
+- Completed
+- On Hold
+- Cancelled
+
+Provide Kanban boards, calendar views, list views, overdue alerts and task filters.
+
+---
+
+## 13. MATERIAL AND INVENTORY MANAGEMENT
+
+Create complete site-wise material management.
+
+Support materials such as cement, steel, sand, bricks, aggregates, tiles, paint, electrical items, plumbing materials and other construction supplies.
+
+Track:
+
+- Material ID
+- Material name
+- Category
+- Unit of measurement
+- Opening stock
+- Purchased quantity
+- Consumed quantity
+- Available stock
+- Purchase rate
+- Total purchase amount
+- Supplier
+- Purchase bill
+- Stock adjustments
+- Site-to-site stock transfers
+- Stock valuation
+- Minimum stock level
+
+Implement low-stock alerts and complete stock movement history.
+
+Prevent invalid stock transactions and unauthorized adjustments.
+
+---
+
+## 14. EMPLOYEE, LABOUR AND CONTRACTOR MANAGEMENT
+
+### Employee Management
+
+Include:
+
+- Employee ID
+- Employee name
+- Mobile number
+- Designation
+- Department
+- Salary
+- Joining date
+- Assigned sites
+- Attendance
+- Leave records
+- Employment status
+- Authorized emergency contact details
+
+### Labour Management
+
+Include:
+
+- Daily labour attendance
+- Number of workers
+- Work category
+- Daily wages
+- Assigned site
+- Contractor
+- Labour payment history
+- Pending wages
+- Site-wise labour expenses
+
+### Contractor Management
+
+Include:
+
+- Contractor profile
+- Contact details
+- Work agreements
+- Assigned projects
+- Contract amount
+- Work progress
+- Payments
+- Outstanding balance
+- Supporting documents
+
+Provide attendance reports and payroll summaries.
+
+---
+
+## 15. DAILY SITE PROGRESS REPORTS
+
+Allow engineers and supervisors to submit professional daily site reports.
+
+Fields:
+
+- Report date
+- Project
+- Site
+- Weather
+- Labour count
+- Work completed
+- Work in progress
+- Material consumed
+- Issues and delays
+- Tomorrow's work plan
+- Site photographs
+- Remarks
+- Submitted by
+- Approval status
+
+Generate downloadable company-branded PDF reports.
+
+---
+
+## 16. ARCHITECTURE AND ENGINEERING MANAGEMENT
+
+Create a dedicated architecture and engineering workspace.
+
+Manage:
+
+- Floor plans
+- 2D drawings
+- 3D designs
+- Building elevations
+- Structural drawings
+- Electrical layouts
+- Plumbing layouts
+- Interior designs
+- CAD files
+- Engineering documents
+- Design revisions
+- Client approvals
+- Project galleries
+
+Implement:
+
+- Drawing version control
+- Revision history
+- Approval workflow
+- Supported file previews
+- Download functionality
+- Project-wise drawing organization
+
+Do not simulate unsupported CAD or 3D file rendering. Provide secure downloads and supported previews where applicable.
+
+---
+
+## 17. ESTIMATES, BOQ, QUOTATIONS AND INVOICES
+
+Create a professional construction billing system.
+
+Include:
+
+- Construction estimates
+- Bill of Quantities (BOQ)
+- Item-wise pricing
+- Material quantity calculations
+- Labour charges
+- Contractor charges
+- Discounts
+- GST configuration
+- Taxable amount
+- CGST, SGST and IGST
+- Grand total
+- Quotations
+- Work orders
+- Tax invoices
+- Payment receipts
+
+Support:
+
+- Automatic document numbering
+- Quotation approval
+- Quotation-to-invoice conversion
+- Invoice payment allocation
+- Configurable company GST details
+- HSN/SAC codes where applicable
+- Professional PDF generation
+- Print and download options
+
+Do not hardcode GST rates or invent company GST registration details.
+
+---
+
+## 18. SUPPLIER AND PURCHASE MANAGEMENT
+
+Create complete supplier management.
+
+Include:
+
+- Supplier ID
+- Supplier name
+- Contact details
+- Address
+- GSTIN, if applicable
+- Purchased materials
+- Purchase orders
+- Purchase bills
+- Supplier payments
+- Outstanding supplier balances
+- Purchase history
+- Supplier ledger
+- Supporting documents
+
+Connect purchase transactions with inventory and accounting without duplicating expenses.
+
+---
+
+## 19. CENTRAL DOCUMENT MANAGEMENT
+
+Create a secure document center for:
+
+- Agreements
+- Architecture drawings
+- Estimates
+- Quotations
+- Invoices
+- Purchase bills
+- Payment receipts
+- Site photographs
+- Progress reports
+- Legal documents
+- Work orders
+- Employee documents
+
+Support PDF, Excel, Word, images, videos and CAD file uploads where applicable.
+
+Include:
+
+- File categories
+- Search
+- Tags
+- Filters
+- File previews
+- Secure downloads
+- Version history
+- Upload history
+- Project and site linking
+- Permission-based access
+
+---
+
+## 20. SMART NOTIFICATION CENTER
+
+Implement working in-app notifications for:
+
+- Upcoming payments
+- Overdue payments
+- Upcoming site visits
+- Newly assigned tasks
+- Overdue tasks
+- Project deadlines
+- Low material stock
+- New payments
+- New expenses
+- Approval requests
+- Project updates
+
+Provide read/unread status, notification history and direct record navigation.
+
+Support optional email and WhatsApp integrations only when valid credentials are configured.
+
+---
+
+## 21. AI BUSINESS ASSISTANT
+
+Create a professional AI-powered business assistant inside the ERP.
+
+The assistant should answer questions using authorized business database records.
+
+Example questions:
+
+- Which projects are currently active?
+- How much money did we receive this month?
+- Which clients have pending payments?
+- What is the total expense of Site 001?
+- Which site has the highest profit?
+- What are today's site visits?
+- Which tasks are overdue?
+- How much cement is available?
+- Show Rahul Sharma's complete payment history.
+- Compare expenses across all sites.
+- Generate a monthly business report.
+- Which projects are delayed?
+
+The assistant must:
+
+- Support English and Hindi
+- Understand natural-language questions
+- Retrieve authorized live data
+- Display tables and charts
+- Provide links to source records
+- Generate downloadable reports
+- Respect role-based permissions
+- Avoid inventing business information
+
+Implement a functional database-driven query assistant for common questions even when an external AI API is unavailable.
+
+External AI integration must be optional and configurable.
+
+Never expose API keys to the frontend.
+
+---
+
+## 22. SECURE CLIENT PORTAL
+
+Create a separate professional client login.
+
+Clients must only be able to access their own authorized projects.
+
+Provide:
+
+- Project overview
+- Construction progress
+- Site photographs
+- Approved drawings
+- Quotations
+- Invoices
+- Payment history
+- Outstanding balance
+- Site visit schedules
+- Approved project documents
+- Notifications
+- Approval requests
+
+Never expose internal expenses, profit margins, employee salaries or another client's information unless specifically authorized.
+
+---
+
+## 23. REPORTING AND BUSINESS ANALYTICS
+
+Create professional, database-driven reports.
+
+Reports must include:
+
+- Project-wise profit and loss
+- Site-wise income
+- Site-wise expenses
+- Client outstanding
+- Monthly collections
+- Cash flow
+- Revenue analysis
+- Expense analysis
+- Material consumption
+- Stock valuation
+- Labour cost
+- Employee attendance
+- Task performance
+- Project progress
+- Supplier payments
+- GST summaries
+- Receivable ageing
+- Payable ageing
+
+Provide date, project, site, client, supplier and status filters.
+
+Support PDF, Excel, CSV and print exports where appropriate.
+
+---
+
+## 24. USER ROLES AND SECURITY
+
+Implement secure authentication and role-based access control.
+
+User roles:
+
+1. Owner / Super Admin
+2. Admin
+3. Project Manager
+4. Architect
+5. Engineer
+6. Site Supervisor
+7. Accountant
+8. Employee
+9. Client
+
+Permissions must be configurable at:
+
+- Module level
+- Action level
+- Project level
+- Site level
+- Record level
+
+Implement:
+
+- Secure login
+- Password reset
+- Session management
+- Protected routes
+- Server-side authorization
+- Database row-level security
+- Secure file access
+- Input validation
+- Audit logs
+- Login history
+- Rate limiting where appropriate
+- Backup and recovery strategy
+
+Never store plaintext passwords or hardcoded production credentials.
+
+Protect sensitive financial and employee information.
+
+---
+
+## 25. GLOBAL QUICK ACTIONS
+
+Create a global quick-action menu.
+
+Include:
+
+- Add New Project
+- Add New Site
+- Add New Client
+- Record Payment
+- Add Expense
+- Schedule Site Visit
+- Create Task
+- Add Employee
+- Add Material Purchase
+- Mark Attendance
+- Submit Daily Report
+- Upload Document
+- Generate Quotation
+- Create Invoice
+
+Quick actions must open functional forms and save real database records.
+
+---
+
+## 26. APPLICATION SIDEBAR STRUCTURE
+
+Organize the sidebar into professional groups.
+
+### Workspace
+
+- Dashboard
+- Universal Search
+- Projects & Sites
+- Clients
+
+### Finance
+
+- Payments
+- Expenses
+- Accounting
+- Estimates & Quotations
+- Invoices
+
+### Operations
+
+- Site Visits
+- Tasks & To-Do
+- Materials & Inventory
+- Employees & Labour
+- Contractors
+- Suppliers & Purchases
+- Daily Progress
+
+### Architecture
+
+- Architecture & Drawings
+- Documents
+
+### Intelligence
+
+- Reports & Analytics
+- AI Assistant
+- Notifications
+
+### Administration
+
+- Client Portal
+- User Management
+- Settings
+
+Display menu items according to the logged-in user's permissions.
+
+---
+
+## 27. MOBILE-FIRST AND PWA EXPERIENCE
+
+The application must work properly on:
+
+- Desktop computers
+- Laptops
+- Tablets
+- Android phones
+- iPhones
+
+Mobile users must be able to:
+
+- Search business records
+- Record payments
+- Add expenses
+- Upload site photographs
+- Mark attendance
+- Update tasks
+- Submit daily reports
+- Schedule site visits
+- View project details
+- Access documents
+
+Implement responsive layouts, touch-friendly controls and mobile-friendly forms.
+
+Provide PWA installation support where feasible.
+
+If offline draft capture is implemented, ensure safe synchronization and duplicate prevention.
+
+---
+
+## 28. DATABASE ARCHITECTURE
+
+Create a properly normalized relational database.
+
+Include all required tables for:
+
+- Users
+- Roles
+- Permissions
+- User assignments
+- Clients
+- Projects
+- Sites
+- Contracts
+- Payments
+- Payment allocations
+- Expenses
+- Accounts
+- Journal entries
+- Journal entry lines
+- Invoices
+- Invoice items
+- Quotations
+- Quotation items
+- Tasks
+- Task comments
+- Site visits
+- Employees
+- Attendance
+- Labour
+- Contractors
+- Materials
+- Stock movements
+- Suppliers
+- Purchases
+- Purchase items
+- Daily reports
+- Drawings
+- Drawing revisions
+- Documents
+- Approvals
+- Notifications
+- Audit logs
+- Application settings
+
+Implement:
+
+- Primary keys
+- Foreign keys
+- Unique constraints
+- Database indexes
+- Search indexes
+- Data validation constraints
+- Database migrations
+- Seed scripts
+- Transaction-safe financial operations
+- Row-level security policies
+- Created and updated timestamps
+
+Use precise decimal or integer-based monetary storage rather than floating-point calculations for financial records.
+
+---
+
+## 29. BUSINESS AND FINANCIAL DATA RULES
+
+Strictly enforce the following:
+
+1. Every project and site must have a unique ID.
+2. Every financial transaction must have a unique reference.
+3. Duplicate payments must be prevented.
+4. Payments must update outstanding balances automatically.
+5. Expenses must be linked to the appropriate site.
+6. Stock movements must remain traceable.
+7. All reports must use actual database records.
+8. All monetary values must use INR.
+9. Dates must display in IST.
+10. GST must be configurable according to applicable Indian requirements.
+11. Financial entries must maintain an audit history.
+12. Posted financial records must use authorized reversal or correction procedures.
+13. Client information must remain isolated.
+14. Accounting entries must remain balanced.
+15. Sensitive information must only be available to authorized users.
+
+---
+
+## 30. COMPANY AND APPLICATION SETTINGS
+
+Create a complete settings module.
+
+Include:
+
+- Company profile
+- Company logo upload
+- Business address
+- Contact details
+- GSTIN configuration
+- PAN configuration
+- Bank details
+- UPI details
+- Financial year
+- Invoice numbering
+- Receipt numbering
+- Currency settings
+- Language settings
+- Theme settings
+- Notification preferences
+- User permissions
+- Integration settings
+- Backup settings
+
+Do not invent missing company registration or banking information.
+
+---
+
+## 31. MANDATORY SOURCE CODE GENERATION
+
+Generate the actual complete project files.
+
+Do not provide only code snippets, explanations, pseudocode or sample components.
+
+The project must include:
+
+- Complete frontend source code
+- Complete backend source code
+- All application pages
+- Reusable UI components
+- API routes
+- Authentication logic
+- Database schema
+- Database migrations
+- Security policies
+- Business logic
+- Financial calculation functions
+- Universal search implementation
+- File upload implementation
+- PDF generation
+- Excel export
+- Application settings
+- Error handling
+- Loading states
+- Responsive styles
+- Automated tests
+- Environment configuration
+- Deployment configuration
+- Installation documentation
+
+Include essential files such as:
+
+- package.json
+- Package lockfile
+- tsconfig.json
+- Next.js configuration
+- Tailwind CSS configuration where required
+- .env.example
+- .gitignore
+- README.md
+- Database migration files
+- Database seed files
+- Docker configuration where appropriate
+- Test configuration
+- Windows installation scripts
+
+Use a clear, professional and maintainable folder structure.
+
+Never leave critical files incomplete.
+
+Do not use placeholder comments such as:
+
+- "Implement this later."
+- "Add your logic here."
+- "Remaining modules are similar."
+- "This feature is coming soon."
+- "Connect your database yourself."
+
+If a feature cannot be implemented, explicitly identify it as incomplete rather than pretending it works.
+
+---
+
+## 32. FUNCTIONAL REQUIREMENTS — NON-NEGOTIABLE
+
+Every implemented feature must work as intended.
+
+- Every button must perform its intended action.
+- Every form must validate user input.
+- Every submitted record must persist in the database.
+- Every edit operation must update the correct record.
+- Every search result must open the corresponding record.
+- Every financial calculation must use accurate business logic.
+- Every dashboard metric must use database records.
+- Every filter must work.
+- Every export must generate a valid file.
+- Every protected page must enforce authentication.
+- Every restricted action must enforce authorization.
+- Every file upload must validate supported formats and access permissions.
+
+Clearly label demonstration data.
+
+Provide a way to initialize a clean production database without demonstration records.
+
+---
+
+## 33. WINDOWS INSTALLATION AND EASY STARTUP
+
+The application will be used on a Windows computer.
+
+Make the installation process as simple as possible for a non-technical user.
+
+Provide:
+
+- Supported Node.js version
+- Node.js installation instructions
+- npm installation verification
+- Database setup instructions
+- Supabase configuration instructions if used
+- Environment variable setup
+- Database migration instructions
+- Application startup instructions
+- Troubleshooting guide
+
+Include Windows-compatible scripts:
+
+- SETUP.bat
+- START.bat
+- BUILD.bat
+- CHECK-SYSTEM.bat
+
+The scripts should check prerequisites, report missing dependencies and provide clear instructions.
+
+Include PowerShell-compatible commands.
+
+Provide troubleshooting for:
+
+- Node is not recognized
+- npm is not recognized
+- Missing dependencies
+- PowerShell execution policy issues
+- Missing environment variables
+- Database connection errors
+- Authentication errors
+- Port already in use
+- Build errors
+- Module not found errors
+
+The application must not require the user to manually create dozens of source files.
+
+---
+
+## 34. DEVELOPMENT EXECUTION PLAN
+
+Implement the project in logical phases.
+
+### Phase 1 — Foundation
+
+- Application structure
+- Branding
+- Design system
+- Authentication
+- Database
+- User permissions
+
+### Phase 2 — Core Business Workspace
+
+- Main dashboard
+- Universal search
+- Projects
+- Sites
+- Client CRM
+
+### Phase 3 — Financial Management
+
+- Payments
+- Expenses
+- Accounting
+- Financial calculations
+- Outstanding management
+
+### Phase 4 — Daily Operations
+
+- Site visits
+- Tasks
+- Calendar
+- Notifications
+
+### Phase 5 — Resource Management
+
+- Materials
+- Inventory
+- Employees
+- Labour
+- Contractors
+- Suppliers
+- Purchases
+
+### Phase 6 — Architecture and Documents
+
+- Architecture management
+- Drawings
+- Daily progress
+- Document center
+- File uploads
+
+### Phase 7 — Billing and Reporting
+
+- Estimates
+- BOQ
+- Quotations
+- Invoices
+- PDF reports
+- Excel exports
+- Analytics
+
+### Phase 8 — Intelligence and Client Portal
+
+- AI business assistant
+- Natural-language queries
+- Client portal
+- Approval workflows
+
+### Phase 9 — Final Optimization
+
+- Mobile responsiveness
+- PWA
+- Security
+- Performance
+- Testing
+- Error correction
+- Final packaging
+
+After each phase, test the related functionality before proceeding.
+
+Maintain a persistent development checklist and implementation status file.
+
+Do not replace previously working modules with simplified versions.
+
+If generation limits prevent completion in one response, preserve all completed files and continue from the exact unfinished phase in subsequent turns.
+
+---
+
+## 35. MANDATORY TESTING AND QUALITY ASSURANCE
+
+Before delivering the final project, perform a complete technical audit.
+
+Check:
+
+- Source code syntax
+- TypeScript errors
+- Broken imports
+- Missing dependencies
+- Incorrect file paths
+- API route errors
+- Database schema errors
+- Database relationships
+- Authentication
+- Authorization
+- Financial calculations
+- Search functionality
+- Form validation
+- CRUD operations
+- File uploads
+- PDF generation
+- Excel exports
+- Responsive layouts
+- Navigation
+- Security vulnerabilities
+- Production build compatibility
+
+Where the execution environment permits, run:
+
+- npm install or npm ci
+- npm run lint
+- npm run typecheck
+- npm run test
+- npm run build
+
+Run database integration and end-to-end tests where the required services are available.
+
+Fix discovered errors before final packaging.
+
+Repeat the validation process after corrections.
+
+Never claim a test has passed unless it was actually executed successfully.
+
+If a tool, runtime, database or external credential is unavailable, clearly report the limitation and provide exact commands for local verification.
+
+---
+
+## 36. FINAL DELIVERY REQUIREMENTS
+
+Deliver the complete application as a downloadable ZIP file.
+
+**Required ZIP filename:**
+
+MARWAL-MODERN-BUILDERS-SMART-ERP-FINAL.zip
+
+The ZIP must contain:
+
+1. Complete frontend source code.
+2. Complete backend source code.
+3. Database schema and migrations.
+4. Database security policies.
+5. All implemented modules.
+6. Authentication system.
+7. Universal search engine.
+8. Financial management system.
+9. Reporting and export system.
+10. AI assistant implementation.
+11. Client portal.
+12. Windows setup scripts.
+13. Environment configuration template.
+14. README documentation.
+15. Installation guide.
+16. Deployment guide.
+17. Testing report.
+18. Module completion report.
+19. Known limitations report.
+20. Final project folder structure.
+
+Do not include private API keys, production passwords or unnecessary node_modules files in the ZIP.
+
+Verify that the generated ZIP opens correctly and contains all required source files.
+
+Provide a clear download link to the actual generated ZIP file.
+
+---
+
+## 37. FINAL COMPLETION REPORT
+
+Along with the downloadable ZIP, provide a concise but complete project delivery report containing:
+
+- Project overview
+- Technology stack
+- Implemented modules
+- Module completion status
+- Database setup status
+- Testing results
+- Build results
+- Security checks
+- Required external credentials
+- Installation instructions
+- Application startup instructions
+- Known limitations
+- Remaining work, if any
+
+Use the following status categories:
+
+- Implemented and Tested
+- Implemented but Not Runtime Tested
+- Requires External Configuration
+- Partially Implemented
+- Not Implemented
+
+Do not mark incomplete or untested functionality as fully completed.
+
+---
+
+## 38. FINAL MASTER EXECUTION COMMAND
+
+You are authorized to make reasonable technical and design decisions necessary to complete this application.
+
+Do not repeatedly ask unnecessary questions.
+
+Use sensible defaults and configurable settings whenever company-specific information is missing.
+
+Do not stop after generating a project plan, UI preview, sample dashboard or folder structure.
+
+Start creating the actual application files immediately.
+
+Use all available coding, execution and file-generation capabilities.
+
+Generate the frontend, backend, database, security policies, business logic, UI components, functional modules and documentation.
+
+Test everything that can be tested in the available environment.
+
+Correct discovered errors.
+
+Preserve all working functionality.
+
+Package the complete generated source code into the requested downloadable ZIP file.
+
+The final application must be professional, visually impressive, intelligent, secure, scalable, user-friendly and suitable for managing a real construction and architecture business after successful deployment verification.
+
+**PROJECT NAME: MARWAL MODERN BUILDERS – SMART CONSTRUCTION ERP**
+
+**TAGLINE: Every Site. Every Project. Every Payment. One Smart Platform.**
+
+**BEGIN ACTUAL APPLICATION DEVELOPMENT NOW.**
+
+**DO NOT JUST EXPLAIN. DESIGN, CODE, IMPLEMENT, INTEGRATE, TEST, DEBUG, VERIFY AND DELIVER THE COMPLETE PROJECT.**
