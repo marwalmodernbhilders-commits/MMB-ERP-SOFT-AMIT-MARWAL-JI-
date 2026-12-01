@@ -1,5 +1,5 @@
 @echo off
 cd /d "%~dp0"
 call CHECK-SYSTEM.bat || exit /b 1
-node server.js
+call npm run dev
 pause
