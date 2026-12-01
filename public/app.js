@@ -1,3 +1,7 @@
+window.va = window.va || function () {
+  (window.vaq = window.vaq || []).push(arguments);
+};
+
 const $ = id => document.getElementById(id);
 const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
