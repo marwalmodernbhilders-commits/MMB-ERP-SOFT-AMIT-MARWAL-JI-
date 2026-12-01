@@ -3,7 +3,7 @@ import "./globals.css"
 
 export const metadata: Metadata = {
   title: "MMB | Project Operations",
-  description: "Secure project, finance, client, and site operations for Marwal Modern Builders.",
+  description: "Public project, finance, client, and site operations workspace for Marwal Modern Builders.",
   robots: { index: false, follow: false },
 }
 

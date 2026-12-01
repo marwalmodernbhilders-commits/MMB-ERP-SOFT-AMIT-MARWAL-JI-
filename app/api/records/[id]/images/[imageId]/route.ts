@@ -1,11 +1,10 @@
 import { and, eq } from "drizzle-orm"
 import { NextResponse } from "next/server"
-import { getAuthenticatedUser, getTeamRole } from "@/lib/authz"
 import { db } from "@/lib/db"
 import { audit, drawingImages } from "@/lib/db/schema"
-import { errorResponse, forbiddenResponse, unauthorizedResponse } from "@/lib/errors"
+import { errorResponse } from "@/lib/errors"
 import { isSameOriginRequest } from "@/lib/http"
-import { WORKSPACE_ID } from "@/lib/records"
+import { PUBLIC_ACTOR, WORKSPACE_ID } from "@/lib/records"
 import { readRecordId } from "@/lib/validation"
 
 export const runtime = "nodejs"
@@ -13,9 +12,6 @@ export const runtime = "nodejs"
 export async function DELETE(request: Request, { params }: { params: Promise<{ id: string; imageId: string }> }) {
   try {
     if (!isSameOriginRequest(request)) return NextResponse.json({ error: "Invalid request origin" }, { status: 403 })
-    const user = await getAuthenticatedUser(request.headers)
-    if (!user) return unauthorizedResponse()
-    if (!(await getTeamRole(user))) return forbiddenResponse()
     const { id: rawRecordId, imageId: rawImageId } = await params
     const recordId = readRecordId(rawRecordId)
     const imageId = readRecordId(rawImageId)
@@ -30,8 +26,8 @@ export async function DELETE(request: Request, { params }: { params: Promise<{ i
       await tx.insert(audit).values({
         workspace_id: WORKSPACE_ID,
         record_id: recordId,
-        actor_user_id: user.id,
-        actor_email: user.email,
+        actor_user_id: PUBLIC_ACTOR.id,
+        actor_email: PUBLIC_ACTOR.email,
         action: "image-delete",
       })
       return true
