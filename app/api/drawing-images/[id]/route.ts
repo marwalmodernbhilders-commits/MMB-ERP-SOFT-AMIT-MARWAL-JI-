@@ -1,9 +1,8 @@
 import { and, eq } from "drizzle-orm"
 import { NextResponse } from "next/server"
-import { getAuthenticatedUser, getTeamRole } from "@/lib/authz"
 import { db } from "@/lib/db"
 import { drawingImages } from "@/lib/db/schema"
-import { AppError, errorResponse, forbiddenResponse, unauthorizedResponse } from "@/lib/errors"
+import { AppError, errorResponse } from "@/lib/errors"
 import { WORKSPACE_ID } from "@/lib/records"
 import { readRecordId } from "@/lib/validation"
 
@@ -11,9 +10,6 @@ export const runtime = "nodejs"
 
 export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const user = await getAuthenticatedUser(request.headers)
-    if (!user) return unauthorizedResponse()
-    if (!(await getTeamRole(user))) return forbiddenResponse()
     const { id: rawId } = await params
     const imageId = readRecordId(rawId)
     const [image] = await db.select({

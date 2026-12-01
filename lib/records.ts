@@ -2,12 +2,16 @@ import { and, desc, eq, ne, or } from "drizzle-orm"
 import { randomUUID } from "node:crypto"
 import { AppError } from "./errors"
 import { db } from "./db"
-import { audit, drawingImages, records, user as authUser } from "./db/schema"
+import { audit, drawingImages, records } from "./db/schema"
 import { isIsoDate, RECORD_KINDS } from "./validation"
 
 export const WORKSPACE_ID = "primary"
 
-export type Actor = Pick<typeof authUser.$inferSelect, "id" | "email">
+export type Actor = { id: string; email: string }
+export const PUBLIC_ACTOR: Actor = {
+  id: "public",
+  email: "anonymous@public-access.invalid",
+}
 type RecordInput = {
   id: number | null
   kind: string

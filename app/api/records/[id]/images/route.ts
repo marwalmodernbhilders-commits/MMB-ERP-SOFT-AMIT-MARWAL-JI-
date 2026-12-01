@@ -1,12 +1,11 @@
 import { createHash } from "node:crypto"
 import { and, eq } from "drizzle-orm"
 import { NextResponse } from "next/server"
-import { getAuthenticatedUser, getTeamRole } from "@/lib/authz"
 import { db } from "@/lib/db"
 import { audit, drawingImages, records } from "@/lib/db/schema"
-import { AppError, errorResponse, forbiddenResponse, unauthorizedResponse } from "@/lib/errors"
+import { AppError, errorResponse } from "@/lib/errors"
 import { isSameOriginRequest, readBytes } from "@/lib/http"
-import { WORKSPACE_ID } from "@/lib/records"
+import { PUBLIC_ACTOR, WORKSPACE_ID } from "@/lib/records"
 import { readRecordId, safeImageName, validImageSignature } from "@/lib/validation"
 
 export const runtime = "nodejs"
@@ -15,9 +14,6 @@ const ALLOWED_TYPES = new Set(["image/png", "image/jpeg", "image/webp", "image/g
 
 export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
-    const user = await getAuthenticatedUser(request.headers)
-    if (!user) return unauthorizedResponse()
-    if (!(await getTeamRole(user))) return forbiddenResponse()
     const { id: rawId } = await params
     const recordId = readRecordId(rawId)
     const [drawing] = await db.select({ id: records.id })
@@ -37,7 +33,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
       eq(drawingImages.record_id, recordId),
     )).orderBy(drawingImages.id)
 
-    return NextResponse.json(images, { headers: { "Cache-Control": "private, no-store" } })
+    return NextResponse.json(images, { headers: { "Cache-Control": "no-store" } })
   } catch (error) {
     return errorResponse(error)
   }
@@ -46,10 +42,6 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     if (!isSameOriginRequest(request)) return NextResponse.json({ error: "Invalid request origin" }, { status: 403 })
-    const user = await getAuthenticatedUser(request.headers)
-    if (!user) return unauthorizedResponse()
-    if (!(await getTeamRole(user))) return forbiddenResponse()
-
     const { id: rawId } = await params
     const recordId = readRecordId(rawId)
     const [drawing] = await db.select({ id: records.id })
@@ -88,8 +80,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
       await tx.insert(audit).values({
         workspace_id: WORKSPACE_ID,
         record_id: recordId,
-        actor_user_id: user.id,
-        actor_email: user.email,
+        actor_user_id: PUBLIC_ACTOR.id,
+        actor_email: PUBLIC_ACTOR.email,
         action: "image-upload",
       })
       return { id: image.id, duplicate: false }
