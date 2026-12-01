@@ -1537,14 +1537,13 @@ function bindTableControls(kind, options = {}) {
 function renderDashboard() {
   const metrics = dashboardMetrics();
   $('appView').innerHTML =
-    pageIntro(
-      'BUSINESS COMMAND CENTER',
-      'Your operations, in one view',
-      'A live operating picture for projects, cash movement and the work that needs attention today.',
+    '<div class="dashboard-toolbar">' +
       '<span class="date-context">' + icon('calendar') + esc(new Intl.DateTimeFormat('en-IN', { dateStyle: 'full', timeZone: 'Asia/Calcutta' }).format(new Date())) + '</span>' +
-      buttonMarkup('New record', 'dashboardNew', 'button-primary', 'plus') +
-      buttonMarkup('Export view', 'dashboardExport', 'button-ghost', 'download')
-    ) +
+      '<div class="dashboard-toolbar-actions">' +
+        buttonMarkup('New record', 'dashboardNew', 'button-primary', 'plus') +
+        buttonMarkup('Export view', 'dashboardExport', 'button-ghost', 'download') +
+      '</div>' +
+    '</div>' +
     '<div class="kpi-grid">' + metrics.map(metricCard).join('') + '</div>' +
     '<div class="dashboard-grid">' +
       '<section class="panel"><div class="panel-header"><div class="panel-heading"><h2>Cash movement</h2><p>Collections vs expenses from posted records</p></div><div class="panel-actions">' + chartToolbar() + '</div></div><div class="panel-body"><div id="cashChart" class="chart-wrap"></div></div></section>' +
