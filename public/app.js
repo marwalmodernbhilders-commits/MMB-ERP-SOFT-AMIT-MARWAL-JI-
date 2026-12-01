@@ -7,15 +7,14 @@ const recordKinds = [
   'Labour', 'Contractors', 'Suppliers', 'Purchases', 'Daily Progress',
   'Drawings'
 ];
+const selectableRecordKinds = recordKinds.filter(kind => !['Clients', 'Sites'].includes(kind));
 
 const navGroups = [
   {
     label: 'Workspace',
     items: [
       ['Dashboard', 'Dashboard', 'layout-dashboard'],
-      ['Clients', 'Clients', 'users'],
-      ['Projects', 'Projects', 'folder-kanban'],
-      ['Sites', 'Sites', 'map-pin']
+      ['Projects', 'Projects', 'folder-kanban']
     ]
   },
   {
@@ -100,52 +99,52 @@ Object.assign(moduleDefinitions, {
   Clients: {
     icon: 'users', action: 'Add client', statuses: ['Active', 'Prospect', 'Inactive'],
     fields: ['name', 'date', 'status', 'notes'],
-    relatedKinds: ['Projects', 'Sites', 'Quotations', 'Invoices', 'Payments']
+    relatedKinds: ['Projects', 'Quotations', 'Invoices', 'Payments']
   },
   Projects: {
     icon: 'folder-kanban', action: 'Add project', statuses: ['Planning', 'Active', 'On Hold', 'Completed', 'Cancelled'],
-    fields: ['name', 'client', 'date', 'status', 'amount', 'notes'],
-    relatedKinds: ['Clients', 'Sites', 'Tasks', 'Site Visits', 'Materials', 'Expenses', 'Invoices', 'Payments', 'Daily Progress', 'Drawings']
+    fields: ['name', 'clientName', 'date', 'status', 'amount', 'notes'],
+    relatedKinds: ['Tasks', 'Site Visits', 'Materials', 'Expenses', 'Invoices', 'Payments', 'Daily Progress', 'Drawings']
   },
   Sites: {
     icon: 'map-pin', action: 'Add site', statuses: ['Planning', 'Active', 'On Hold', 'Completed', 'Closed'],
-    fields: ['name', 'client', 'project', 'date', 'status', 'notes'],
-    relatedKinds: ['Clients', 'Projects', 'Site Visits', 'Tasks', 'Materials', 'Daily Progress', 'Drawings']
+    fields: ['name', 'project', 'date', 'status', 'notes'],
+    relatedKinds: ['Projects', 'Site Visits', 'Tasks', 'Materials', 'Daily Progress', 'Drawings']
   },
   Payments: {
     icon: 'wallet', action: 'Record payment', statuses: ['Pending', 'Posted', 'Paid', 'Reconciled', 'Cancelled'],
-    fields: ['name', 'client', 'project', 'site', 'amount', 'date', 'status', 'ref', 'notes'],
-    relatedKinds: ['Clients', 'Projects', 'Sites', 'Invoices', 'Expenses']
+    fields: ['name', 'project', 'invoice', 'amount', 'date', 'status', 'ref', 'notes'],
+    relatedKinds: ['Projects', 'Invoices', 'Expenses']
   },
   Expenses: {
     icon: 'receipt', action: 'Record expense', statuses: ['Pending', 'Approved', 'Paid', 'Cancelled'],
-    fields: ['name', 'client', 'project', 'site', 'amount', 'date', 'status', 'ref', 'notes'],
-    relatedKinds: ['Clients', 'Projects', 'Sites', 'Purchases', 'Payments']
+    fields: ['name', 'project', 'amount', 'date', 'status', 'ref', 'notes'],
+    relatedKinds: ['Projects', 'Purchases', 'Payments']
   },
   Invoices: {
     icon: 'file-text', action: 'Create invoice', statuses: ['Draft', 'Pending', 'Partially Paid', 'Paid', 'Overdue', 'Cancelled'],
-    fields: ['name', 'client', 'project', 'site', 'amount', 'date', 'status', 'ref', 'notes'],
-    relatedKinds: ['Clients', 'Projects', 'Sites', 'Payments', 'Quotations']
+    fields: ['name', 'project', 'amount', 'date', 'due_date', 'status', 'ref', 'notes'],
+    relatedKinds: ['Projects', 'Payments', 'Quotations']
   },
   Quotations: {
     icon: 'file-chart-column', action: 'Create quotation', statuses: ['Draft', 'Sent', 'Accepted', 'Rejected', 'Expired'],
-    fields: ['name', 'client', 'project', 'site', 'amount', 'date', 'status', 'ref', 'notes'],
-    relatedKinds: ['Clients', 'Projects', 'Sites', 'Invoices']
+    fields: ['name', 'project', 'amount', 'date', 'status', 'ref', 'notes'],
+    relatedKinds: ['Projects', 'Invoices']
   },
   Tasks: {
     icon: 'list-checks', action: 'Add task', statuses: ['Backlog', 'Pending', 'In Progress', 'Completed', 'Blocked', 'Cancelled'],
-    fields: ['name', 'client', 'project', 'site', 'date', 'status', 'notes'],
-    relatedKinds: ['Projects', 'Sites', 'Clients', 'Site Visits', 'Daily Progress']
+    fields: ['name', 'project', 'date', 'status', 'notes'],
+    relatedKinds: ['Projects', 'Site Visits', 'Daily Progress']
   },
   'Site Visits': {
     icon: 'map-pin', action: 'Schedule visit', statuses: ['Scheduled', 'Completed', 'Rescheduled', 'Cancelled'],
-    fields: ['name', 'client', 'project', 'site', 'date', 'status', 'notes'],
-    relatedKinds: ['Clients', 'Projects', 'Sites', 'Tasks']
+    fields: ['name', 'project', 'date', 'status', 'notes'],
+    relatedKinds: ['Projects', 'Tasks']
   },
   Materials: {
     icon: 'package', action: 'Add material', statuses: ['Requested', 'Ordered', 'Received', 'Used', 'Returned'],
-    fields: ['name', 'project', 'site', 'amount', 'date', 'status', 'notes'],
-    relatedKinds: ['Projects', 'Sites', 'Suppliers', 'Purchases']
+    fields: ['name', 'project', 'amount', 'date', 'status', 'notes'],
+    relatedKinds: ['Projects', 'Suppliers', 'Purchases']
   },
   Employees: {
     icon: 'user-round', action: 'Add employee', statuses: ['Active', 'On Leave', 'Inactive'],
@@ -154,13 +153,13 @@ Object.assign(moduleDefinitions, {
   },
   Labour: {
     icon: 'hard-hat', action: 'Add labour record', statuses: ['Active', 'Inactive', 'Completed'],
-    fields: ['name', 'project', 'site', 'amount', 'date', 'status', 'notes'],
-    relatedKinds: ['Projects', 'Sites', 'Daily Progress']
+    fields: ['name', 'project', 'amount', 'date', 'status', 'notes'],
+    relatedKinds: ['Projects', 'Daily Progress']
   },
   Contractors: {
     icon: 'users-round', action: 'Add contractor', statuses: ['Active', 'On Hold', 'Inactive'],
-    fields: ['name', 'project', 'site', 'amount', 'date', 'status', 'notes'],
-    relatedKinds: ['Projects', 'Sites', 'Purchases', 'Payments']
+    fields: ['name', 'project', 'amount', 'date', 'status', 'notes'],
+    relatedKinds: ['Projects', 'Purchases', 'Payments']
   },
   Suppliers: {
     icon: 'truck', action: 'Add supplier', statuses: ['Active', 'Inactive', 'Blocked'],
@@ -169,18 +168,18 @@ Object.assign(moduleDefinitions, {
   },
   Purchases: {
     icon: 'shopping-cart', action: 'Create purchase', statuses: ['Draft', 'Ordered', 'Received', 'Cancelled'],
-    fields: ['name', 'project', 'site', 'amount', 'date', 'status', 'ref', 'notes'],
-    relatedKinds: ['Projects', 'Sites', 'Suppliers', 'Materials', 'Expenses']
+    fields: ['name', 'project', 'amount', 'date', 'status', 'ref', 'notes'],
+    relatedKinds: ['Projects', 'Suppliers', 'Materials', 'Expenses']
   },
   'Daily Progress': {
     icon: 'clipboard-check', action: 'Add daily update', statuses: ['Draft', 'Submitted', 'Approved', 'Needs Review'],
-    fields: ['name', 'project', 'site', 'date', 'status', 'notes'],
-    relatedKinds: ['Projects', 'Sites', 'Tasks', 'Materials', 'Drawings']
+    fields: ['name', 'project', 'date', 'status', 'notes'],
+    relatedKinds: ['Projects', 'Tasks', 'Materials', 'Drawings']
   },
   Drawings: {
     icon: 'drawing', action: 'Add drawing', statuses: ['Draft', 'In Review', 'Approved', 'Archived'],
-    fields: ['name', 'project', 'site', 'date', 'status', 'ref', 'notes'],
-    relatedKinds: ['Projects', 'Sites', 'Daily Progress']
+    fields: ['name', 'project', 'date', 'status', 'ref', 'notes', 'drawingImages'],
+    relatedKinds: ['Projects', 'Daily Progress']
   }
 });
 
@@ -235,6 +234,7 @@ const iconPaths = {
   brain: '<path d="M9.5 4.5a3 3 0 0 0-5.3 2A3.5 3.5 0 0 0 5 13a3 3 0 0 0 4.5 3M14.5 4.5a3 3 0 0 1 5.3 2A3.5 3.5 0 0 1 19 13a3 3 0 0 1-4.5 3M9 5v14M15 5v14M9 9h6M9 14h6"></path>',
   'arrow-up-right': '<path d="M7 17 17 7M7 7h10v10"></path>',
   'arrow-down-right': '<path d="m7 7 10 10M17 7v10H7"></path>',
+  grip: '<circle cx="9" cy="5" r="1"></circle><circle cx="15" cy="5" r="1"></circle><circle cx="9" cy="12" r="1"></circle><circle cx="15" cy="12" r="1"></circle><circle cx="9" cy="19" r="1"></circle><circle cx="15" cy="19" r="1"></circle>',
   'circle-check': '<circle cx="12" cy="12" r="9"></circle><path d="m8 12 2.5 2.5L16 9"></path>',
   'building-2': '<path d="M4 21V5l8-3 8 3v16M4 10h16M8 7h1M15 7h1M8 14h1M15 14h1M8 18h1M15 18h1"></path>'
   ,calendar: '<rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path>'
@@ -248,15 +248,20 @@ const state = {
   status: '',
   from: '',
   to: '',
-  sort: 'id',
+  sort: savedOrder('records:Dashboard').length ? 'manual' : 'id',
   direction: 'desc',
   page: 1,
   pageSize: 8,
   chartRange: localStorage.getItem('chartRange') || '6m',
   detailId: null,
+  reportFrom: '',
+  reportTo: '',
+  reportClientKey: '',
   columns: loadColumns(),
   commandIndex: 0
 };
+
+let dataRequestSequence = 0;
 
 const moneyFormatter = new Intl.NumberFormat('en-IN', {
   style: 'currency',
@@ -275,6 +280,209 @@ function loadColumns() {
     if (Array.isArray(saved) && saved.includes('name')) return saved;
   } catch {}
   return ['ref', 'kind', 'name', 'amount', 'date', 'status', 'actions'];
+}
+
+function savedOrder(key) {
+  try {
+    const saved = JSON.parse(localStorage.getItem('itemOrder:' + key) || '[]');
+    return Array.isArray(saved) ? saved.map(String) : [];
+  } catch {
+    return [];
+  }
+}
+
+function storeOrder(key, ids) {
+  localStorage.setItem('itemOrder:' + key, JSON.stringify(ids));
+}
+
+function stableSortableId(item, index) {
+  return item.dataset.sortId ||
+    item.querySelector('.panel-heading h2')?.textContent.trim() ||
+    item.querySelector('.settings-card h2')?.textContent.trim() ||
+    item.querySelector('.insight-card h3')?.textContent.trim() ||
+    item.querySelector('.action-copy strong')?.textContent.trim() ||
+    item.dataset.metricKind ||
+    item.dataset.connectedKind ||
+    item.dataset.portfolioStatus ||
+    item.dataset.expenseId ||
+    item.querySelector('.notification-item strong')?.textContent.trim() ||
+    item.querySelector('.metric-card-head > span')?.textContent.trim() ||
+    item.querySelector('.summary-tile > span:not(.summary-tile-icon)')?.textContent.trim() ||
+    item.querySelector('.connection-copy strong')?.textContent.trim() ||
+    item.textContent.trim().slice(0, 60) ||
+    'item-' + index;
+}
+
+function moveSortableItem(item, target, clientX, clientY) {
+  if (!item || !target || item === target || item.parentElement !== target.parentElement) return;
+  const bounds = target.getBoundingClientRect();
+  const layout = getComputedStyle(target.parentElement);
+  const horizontal = item.tagName !== 'TR' && (
+    (layout.display === 'flex' && layout.flexDirection === 'row') ||
+    (layout.display === 'grid' && layout.gridTemplateColumns.split(' ').length > 1)
+  );
+  const placeAfter = horizontal
+    ? clientX > bounds.left + bounds.width / 2
+    : clientY > bounds.top + bounds.height / 2;
+  target.parentElement.insertBefore(item, placeAfter ? target.nextSibling : target);
+}
+
+function persistSortableOrder(list) {
+  const visibleIds = Array.from(list.children).map(item => item.dataset.sortId).filter(Boolean);
+  const visibleSet = new Set(visibleIds);
+  const sourceIds = (list.dataset.sortSource || '').split(',').filter(Boolean);
+  let nextVisible = 0;
+  const order = sourceIds.length
+    ? sourceIds.map(id => visibleSet.has(id) ? visibleIds[nextVisible++] : id).concat(visibleIds.slice(nextVisible))
+    : visibleIds;
+  storeOrder(list.dataset.sortList, order);
+  if (list.dataset.sortList.startsWith('records:')) {
+    state.sort = 'manual';
+    const sortControl = $('appView').querySelector('[data-table-sort]');
+    if (sortControl) sortControl.value = 'manual';
+  }
+}
+
+function enableReordering(root, scope = state.current) {
+  if (!root) return;
+  const selectors = [
+    '.kpi-grid', '.module-summary', '.dashboard-grid', '.dashboard-grid-wide',
+    '.connection-grid', '.insight-grid', '.action-list', '.portfolio-list',
+    '.activity-list', '.notification-list', '.settings-grid', '.insight-list',
+    '#recordsTableSlot tbody', '.ledger-table tbody'
+  ];
+  selectors.forEach(selector => {
+    $$(selector, root).forEach((list, listIndex) => {
+      const children = Array.from(list.children).filter(item =>
+        !item.matches('.empty-state, .drawing-image-empty, .drawing-image-error')
+      );
+      if (children.length < 2) return;
+      const isRecordTable = selector === '#recordsTableSlot tbody';
+      const kind = isRecordTable ? 'records:' + scope : 'cards:' + scope + ':' + selector + ':' + listIndex;
+      list.dataset.sortList = kind;
+      if (isRecordTable && !list.dataset.sortSource) {
+        const recordRows = scope === 'Dashboard'
+          ? state.all.filter(row => selectableRecordKinds.includes(row.kind))
+          : recordKindRows(scope);
+        const baseIds = recordRows.slice().sort((left, right) => right.id - left.id).map(row => String(row.id));
+        const existingOrder = savedOrder(kind);
+        list.dataset.sortSource = [...existingOrder.filter(id => baseIds.includes(id)), ...baseIds.filter(id => !existingOrder.includes(id))].join(',');
+      }
+
+      children.forEach((item, index) => {
+        item.dataset.sortId = isRecordTable
+          ? item.dataset.sortId || item.querySelector('[data-view-id]')?.dataset.viewId || item.querySelector('[data-edit-id]')?.dataset.editId || item.querySelector('[data-delete-id]')?.dataset.deleteId || ''
+          : stableSortableId(item, index);
+        if (!item.dataset.sortId) return;
+        item.dataset.sortableItem = 'true';
+        item.draggable = false;
+        if (!item.querySelector('[data-drag-handle]')) {
+          if (item.tagName === 'TR') {
+            const firstCell = item.querySelector('td');
+            if (firstCell) {
+              const handle = document.createElement('button');
+              handle.className = 'drag-handle table-drag-handle';
+              handle.type = 'button';
+              handle.dataset.dragHandle = 'true';
+              handle.setAttribute('aria-label', 'Drag to reorder record');
+              handle.title = 'Drag to reorder';
+              handle.innerHTML = icon('grip');
+              firstCell.prepend(handle);
+            }
+          } else {
+            const handle = document.createElement('span');
+            handle.className = 'drag-handle';
+            handle.dataset.dragHandle = 'true';
+            handle.setAttribute('aria-hidden', 'true');
+            handle.innerHTML = icon('grip');
+            const slot = item.matches('.metric-card')
+              ? item.querySelector('.metric-card-head')
+              : item.querySelector('.panel-header') || item;
+            slot.append(handle);
+          }
+        }
+      });
+
+      const order = savedOrder(kind);
+      if (order.length && (!isRecordTable || state.sort === 'manual')) {
+        children.sort((left, right) => {
+          const a = order.indexOf(left.dataset.sortId);
+          const b = order.indexOf(right.dataset.sortId);
+          return (a < 0 ? Number.MAX_SAFE_INTEGER : a) - (b < 0 ? Number.MAX_SAFE_INTEGER : b);
+        }).forEach(item => list.append(item));
+      }
+    });
+  });
+}
+
+let activePointerSort = null;
+let suppressSortedClickUntil = 0;
+
+function finishSortableMove(list) {
+  if (!list) return;
+  persistSortableOrder(list);
+  suppressSortedClickUntil = Date.now() + 500;
+  if (list.dataset.sortList.startsWith('records:') && $('recordsTableSlot')) {
+    renderRecordsTable($('recordsTableSlot'), state.current);
+    renderDetail();
+  }
+}
+
+function initializeReordering() {
+  document.addEventListener('pointerdown', event => {
+    const handle = event.target.closest('[data-drag-handle]');
+    const item = handle?.closest('[data-sortable-item]');
+    if (!item) return;
+    activePointerSort = {
+      item,
+      list: item.parentElement,
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      moved: false
+    };
+    handle.setPointerCapture?.(event.pointerId);
+    event.preventDefault();
+  });
+  document.addEventListener('pointermove', event => {
+    if (!activePointerSort || activePointerSort.pointerId !== event.pointerId) return;
+    if (!activePointerSort.moved && Math.hypot(event.clientX - activePointerSort.startX, event.clientY - activePointerSort.startY) < 6) return;
+    activePointerSort.moved = true;
+    if (event.clientY < 48) window.scrollBy(0, -18);
+    else if (event.clientY > window.innerHeight - 48) window.scrollBy(0, 18);
+    const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-sortable-item]');
+    event.preventDefault();
+    activePointerSort.item.classList.add('is-dragging');
+    if (target && target.parentElement === activePointerSort.list) {
+      moveSortableItem(activePointerSort.item, target, event.clientX, event.clientY);
+    }
+  });
+  const endPointerSort = event => {
+    if (!activePointerSort || activePointerSort.pointerId !== event.pointerId) return;
+    const { item, list, moved } = activePointerSort;
+    item.classList.remove('is-dragging');
+    activePointerSort = null;
+    if (moved) finishSortableMove(list);
+  };
+  document.addEventListener('pointerup', endPointerSort);
+  document.addEventListener('pointercancel', endPointerSort);
+  document.addEventListener('keydown', event => {
+    const handle = event.target.closest('[data-drag-handle]');
+    if (!handle || !['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+    const item = handle.closest('[data-sortable-item]');
+    const adjacent = event.key === 'ArrowUp' ? item?.previousElementSibling : item?.nextElementSibling;
+    if (!item || !adjacent) return;
+    event.preventDefault();
+    item.parentElement.insertBefore(item, event.key === 'ArrowUp' ? adjacent : adjacent.nextSibling);
+    finishSortableMove(item.parentElement);
+    item.querySelector('[data-drag-handle]')?.focus();
+  });
+  document.addEventListener('click', event => {
+    if (Date.now() >= suppressSortedClickUntil) return;
+    if (!event.target.closest('[data-sortable-item]')) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }, true);
 }
 
 function esc(value) {
@@ -355,12 +563,16 @@ function getRecord(id) {
   return state.all.find(row => Number(row.id) === Number(id));
 }
 
+function projectClientName(row) {
+  return row?.kind === 'Projects' ? getRecord(row.client)?.name || '' : '';
+}
+
 function moduleDefinition(kind) {
   return moduleDefinitions[kind] || baseModuleDefinition;
 }
 
 function relationFields(row) {
-  return [row?.client, row?.project, row?.site].filter(Boolean).map(Number);
+  return [row?.client, row?.project, row?.site, row?.invoice].filter(Boolean).map(Number);
 }
 
 function recordsShareConnection(left, right) {
@@ -373,7 +585,7 @@ function recordsShareConnection(left, right) {
 
 function relatedRecords(row) {
   return state.all
-    .filter(other => recordsShareConnection(row, other))
+    .filter(other => selectableRecordKinds.includes(other.kind) && recordsShareConnection(row, other))
     .sort((left, right) => (right.date || '').localeCompare(left.date || '') || right.id - left.id);
 }
 
@@ -381,7 +593,8 @@ function relationshipLabels(row) {
   return [
     ['client', 'Client'],
     ['project', 'Project'],
-    ['site', 'Site']
+    ['site', 'Site'],
+    ['invoice', 'Invoice']
   ].filter(([field]) => row?.[field]).map(([field, label]) => {
     const linked = getRecord(row[field]);
     return linked ? label + ': ' + linked.name : '';
@@ -544,7 +757,7 @@ function moduleConnectionsMarkup(kind) {
   const related = definition.relatedKinds || [];
   if (!related.length) return '';
   return '<section class="panel connected-panel">' +
-    '<div class="panel-header"><div class="panel-heading"><span class="eyebrow">CONNECTED CRM</span><h2>One entry, connected everywhere</h2><p>Select a related workspace to see the same client, project and site context there.</p></div><span class="connection-badge">' + icon('activity') + 'Live links</span></div>' +
+    '<div class="panel-header"><div class="panel-heading"><span class="eyebrow">CONNECTED CRM</span><h2>One entry, connected everywhere</h2><p>Select a related workspace to see connected project context there.</p></div><span class="connection-badge">' + icon('activity') + 'Live links</span></div>' +
     '<div class="connection-grid">' + related.map(relatedKind => {
       const count = linkedCount(kind, relatedKind);
       const definition = moduleDefinition(relatedKind);
@@ -567,11 +780,31 @@ async function request(path, options = {}) {
 }
 
 async function loadData() {
+  const requestSequence = ++dataRequestSequence;
+  const focusedFilter = [
+    '[data-table-search]',
+    '[data-table-status]',
+    '[data-date-from]',
+    '[data-date-to]',
+    '[data-table-sort]'
+  ].find(selector => document.activeElement?.matches(selector));
+  const selectionStart = document.activeElement?.selectionStart;
+  const selectionEnd = document.activeElement?.selectionEnd;
   try {
-    state.all = await request('records');
+    const records = await request('records');
+    if (requestSequence !== dataRequestSequence) return;
+    state.all = records;
     updateNotificationBadge();
     render();
+    if (focusedFilter) {
+      const filter = document.querySelector(focusedFilter);
+      filter?.focus({ preventScroll: true });
+      if (selectionStart != null && typeof filter?.setSelectionRange === 'function') {
+        filter.setSelectionRange(selectionStart, selectionEnd);
+      }
+    }
   } catch (error) {
+    if (requestSequence !== dataRequestSequence) return;
     renderError(error.message);
   }
 }
@@ -617,7 +850,8 @@ function navigate(view, options = {}) {
   state.status = '';
   state.from = '';
   state.to = '';
-  state.sort = 'id';
+  const recordView = view === 'Dashboard' ? 'Dashboard' : selectableRecordKinds.includes(view) ? view : '';
+  state.sort = recordView && savedOrder('records:' + recordView).length ? 'manual' : 'id';
   state.direction = 'desc';
   state.detailId = options.detailId || null;
   if (options.query !== undefined) state.query = options.query;
@@ -630,7 +864,7 @@ function navigate(view, options = {}) {
 function render() {
   updateActiveNav();
   if (state.current === 'Dashboard') return renderDashboard();
-  if (recordKinds.includes(state.current)) return renderModule(state.current);
+  if (selectableRecordKinds.includes(state.current)) return renderModule(state.current);
   if (state.current === 'Reports') return renderReports();
   if (state.current === 'Assistant') return renderAssistant();
   if (state.current === 'Notifications') return renderNotificationsPage();
@@ -938,10 +1172,10 @@ function renderPortfolio(target) {
   target.innerHTML = '<div class="portfolio-list">' + statuses.map(status => {
     const rows = projects.filter(row => row.status === status);
     const percent = Math.round((rows.length / projects.length) * 100);
-    const color = status === 'Completed' ? 'var(--green)' : status === 'On Hold' ? 'var(--red)' : 'var(--blue)';
+    const color = status === 'Completed' ? 'green' : status === 'On Hold' ? 'red' : 'blue';
     return '<button class="portfolio-row" type="button" data-portfolio-status="' + esc(status) + '">' +
       '<span class="portfolio-name"><strong>' + esc(status) + '</strong><small>' + rows.length + ' of ' + projects.length + ' projects</small></span>' +
-      '<span class="progress-track"><span style="width:' + percent + '%;background:' + color + '"></span></span>' +
+      '<progress class="progress-track progress-' + color + '" max="100" value="' + percent + '" aria-label="' + esc(status + ' projects') + '">' + percent + '%</progress>' +
       '<span class="portfolio-value">' + percent + '%</span>' +
       '</button>';
   }).join('') + '</div>';
@@ -950,7 +1184,7 @@ function renderPortfolio(target) {
   });
 }
 
-function renderActivity(target, rows = state.all.slice().sort((a, b) => b.id - a.id).slice(0, 6)) {
+function renderActivity(target, rows = state.all.filter(row => selectableRecordKinds.includes(row.kind)).sort((a, b) => b.id - a.id).slice(0, 6)) {
   if (!rows.length) {
     target.innerHTML = emptyStateMarkup('No record activity', 'New records will appear here as the workspace grows.', 'activity');
     return;
@@ -975,17 +1209,24 @@ function tablePanelMarkup(kind, dashboard = false) {
   const statusOptions = ['All statuses', ...(moduleDefinitions[kind]?.statuses || baseModuleDefinition.statuses)];
   const columnOptions = [
     ['ref', 'Reference'], ['kind', 'Type'], ['name', 'Name'], ['context', 'Connected context'], ['amount', 'Amount'],
-    ['date', 'Date'], ['status', 'Status'], ['actions', 'Actions']
+    ['date', 'Date'], ['due_date', 'Due date'], ['status', 'Status'], ['actions', 'Actions']
   ];
   return '<section class="panel table-panel">' +
     '<div class="table-toolbar">' +
-      '<div class="table-toolbar-left"><div><h2 class="table-title">' + (dashboard ? 'Latest business records' : esc(kind)) + '</h2><span class="record-count" id="tableRecordCount"></span></div></div>' +
+      '<div class="table-toolbar-left"><div><h2 class="table-title">' + (dashboard ? 'Latest business records' : esc(kind)) + '</h2><span class="record-count" id="tableRecordCount"></span><span class="drag-help">Drag the grip to set a saved custom order.</span></div></div>' +
       '<div class="table-toolbar-right">' +
-        '<label class="table-search"><span data-icon="search"></span><input data-table-search type="search" placeholder="' + (dashboard ? 'Filter workspace...' : 'Search ' + esc(kind.toLowerCase()) + '...') + '" aria-label="Filter records"></label>' +
-        (hasFilters ? '<select class="filter-control" data-table-status aria-label="Filter by status">' + statusOptions.map((status, index) => '<option value="' + (index ? esc(status) : '') + '">' + esc(status) + '</option>').join('') + '</select>' +
-          '<input class="filter-control" data-date-from type="date" aria-label="From date" title="From date">' +
-          '<input class="filter-control" data-date-to type="date" aria-label="To date" title="To date">' : '') +
-        '<select class="select-control" data-table-sort aria-label="Sort records"><option value="id">Newest</option><option value="date">Date</option><option value="name">Name</option><option value="amount">Amount</option><option value="status">Status</option></select>' +
+        '<label class="table-search"><span data-icon="search"></span><input data-table-search type="search" value="' + esc(state.tableQuery) + '" placeholder="' + (dashboard ? 'Filter workspace...' : 'Search ' + esc(kind.toLowerCase()) + '...') + '" aria-label="Filter records"></label>' +
+        (hasFilters ? '<select class="filter-control" data-table-status aria-label="Filter by status">' + statusOptions.map((status, index) => {
+          const value = index ? status : '';
+          return '<option value="' + esc(value) + '"' + (value === state.status ? ' selected' : '') + '>' + esc(status) + '</option>';
+        }).join('') + '</select>' +
+          '<input class="filter-control" data-date-from type="date" value="' + esc(state.from) + '" aria-label="From date" title="From date">' +
+          '<input class="filter-control" data-date-to type="date" value="' + esc(state.to) + '" aria-label="To date" title="To date">' : '') +
+        '<select class="select-control" data-table-sort aria-label="Sort records">' +
+         [['id', 'Newest'], ['date', 'Date'], ['name', 'Name'], ['amount', 'Amount'], ['status', 'Status'], ['manual', 'Custom order']].map(([value, label]) =>
+            '<option value="' + value + '"' + (value === state.sort ? ' selected' : '') + '>' + label + '</option>'
+          ).join('') +
+        '</select>' +
         '<button class="button button-ghost button-sm" data-sort-direction type="button" title="Toggle sort direction">' + icon('arrow-down-right') + '</button>' +
         '<details class="column-details"><summary>' + icon('columns') + 'Columns</summary><div class="column-menu">' + columnOptions.map(option =>
           '<label><input type="checkbox" data-column="' + option[0] + '"' + (state.columns.includes(option[0]) ? ' checked' : '') + '><span>' + option[1] + '</span></label>'
@@ -1001,7 +1242,9 @@ function tablePanelMarkup(kind, dashboard = false) {
 
 function filteredRows(kind) {
   const query = (state.query + ' ' + state.tableQuery).trim().toLowerCase();
-  let rows = kind === 'Dashboard' ? state.all.slice() : recordKindRows(kind).slice();
+  let rows = kind === 'Dashboard'
+    ? state.all.filter(row => selectableRecordKinds.includes(row.kind))
+    : recordKindRows(kind).slice();
   if (state.status) rows = rows.filter(row => row.status === state.status);
   if (state.from) rows = rows.filter(row => row.date >= state.from);
   if (state.to) rows = rows.filter(row => row.date <= state.to);
@@ -1009,17 +1252,26 @@ function filteredRows(kind) {
     if (query === 'pending payments') rows = rows.filter(row => row.kind === 'Invoices' && row.status !== 'Paid');
     else if (query === "today's tasks") rows = rows.filter(row => row.kind === 'Tasks' && row.date === todayISO());
     else rows = rows.filter(row =>
-      Object.values(row).join(' ').toLowerCase().includes(query) ||
+      (Object.values(row).join(' ') + ' ' + projectClientName(row)).toLowerCase().includes(query) ||
       String(row.amount / 100).includes(query)
     );
   }
-  const sort = state.sort;
-  const direction = state.direction === 'asc' ? 1 : -1;
-  rows.sort((left, right) => {
-    const a = left[sort] ?? '';
-    const b = right[sort] ?? '';
-    return (a > b ? 1 : a < b ? -1 : 0) * direction;
-  });
+  if (state.sort === 'manual') {
+    const order = savedOrder('records:' + kind);
+    rows.sort((left, right) => {
+      const a = order.indexOf(String(left.id));
+      const b = order.indexOf(String(right.id));
+      return (a < 0 ? Number.MAX_SAFE_INTEGER : a) - (b < 0 ? Number.MAX_SAFE_INTEGER : b) ||
+        right.id - left.id;
+    });
+  } else {
+    const direction = state.direction === 'asc' ? 1 : -1;
+    rows.sort((left, right) => {
+      const a = left[state.sort] ?? '';
+      const b = right[state.sort] ?? '';
+      return (a > b ? 1 : a < b ? -1 : 0) * direction;
+    });
+  }
   return rows;
 }
 
@@ -1031,13 +1283,19 @@ function recordCells(row, columns) {
   return columns.map(key => {
     if (key === 'ref') return '<td><span class="ref-code">' + esc(row.ref || row.id) + '</span></td>';
     if (key === 'kind') return '<td><span class="status-badge">' + esc(row.kind) + '</span></td>';
-    if (key === 'name') return '<td><span class="record-main"><strong>' + esc(row.name) + '</strong><small>' + esc(row.notes || relationshipLabels(row).join(' · ') || 'No notes added') + '</small></span></td>';
+    if (key === 'name') {
+      const subtitle = row.kind === 'Projects'
+        ? ['Client Name: ' + (projectClientName(row) || 'Not assigned'), row.notes].filter(Boolean).join(' · ')
+        : row.notes || relationshipLabels(row).join(' · ') || 'No notes added';
+      return '<td><span class="record-main"><strong>' + esc(row.name) + '</strong><small>' + esc(subtitle) + '</small></span></td>';
+    }
     if (key === 'context') return '<td><span class="record-context">' + esc(relationshipLabels(row).join(' · ') || 'Standalone record') + '</span></td>';
     if (key === 'amount') return '<td class="amount-cell">' + esc(money(row.amount)) + '</td>';
     if (key === 'date') return '<td class="date-cell">' + esc(dateLabel(row.date)) + '</td>';
+    if (key === 'due_date') return '<td class="date-cell">' + esc(row.due_date ? dateLabel(row.due_date) : '—') + '</td>';
     if (key === 'status') return '<td><span class="status-badge ' + statusClass(row.status) + '">' + esc(row.status) + '</span></td>';
     if (key === 'actions') {
-      const canEdit = !['Payments', 'Expenses', 'Invoices', 'Purchases'].includes(row.kind);
+      const canEdit = !['Payments', 'Expenses', 'Purchases'].includes(row.kind);
       return '<td><span class="row-actions">' +
         '<button class="row-action" type="button" data-view-id="' + row.id + '" title="View record" aria-label="View record">' + icon('eye') + '</button>' +
         (canEdit ? '<button class="row-action" type="button" data-edit-id="' + row.id + '" title="Edit record" aria-label="Edit record">' + icon('pencil') + '</button>' : '') +
@@ -1055,7 +1313,14 @@ function renderRecordsTable(target, kind) {
   const start = (state.page - 1) * state.pageSize;
   const rows = allRows.slice(start, start + state.pageSize);
   const columns = state.columns;
-  const labels = { ref: 'Reference', kind: 'Type', name: 'Record', context: 'Connected context', amount: 'Amount', date: 'Date', status: 'Status', actions: 'Actions' };
+  const recordOrder = savedOrder('records:' + kind);
+  const baseRows = (kind === 'Dashboard'
+    ? state.all.filter(row => selectableRecordKinds.includes(row.kind))
+    : recordKindRows(kind)
+  ).slice().sort((left, right) => right.id - left.id);
+  const sourceIds = [...recordOrder.filter(id => baseRows.some(row => String(row.id) === id)),
+    ...baseRows.map(row => String(row.id)).filter(id => !recordOrder.includes(id))];
+  const labels = { ref: 'Reference', kind: 'Type', name: 'Record', context: 'Connected context', amount: 'Amount', date: 'Date', due_date: 'Due date', status: 'Status', actions: 'Actions' };
   const tableCount = $('tableRecordCount');
   if (tableCount) tableCount.textContent = allRows.length + ' record' + (allRows.length === 1 ? '' : 's');
 
@@ -1070,8 +1335,8 @@ function renderRecordsTable(target, kind) {
   } else {
     target.innerHTML = '<div class="table-wrap"><table class="data-table"><thead><tr>' +
       columns.map(key => columnHeader(key, labels[key])).join('') +
-      '</tr></thead><tbody>' +
-      rows.map(row => '<tr>' + recordCells(row, columns) + '</tr>').join('') +
+      '</tr></thead><tbody data-sort-source="' + esc(sourceIds.join(',')) + '">' +
+      rows.map(row => '<tr data-sort-id="' + row.id + '">' + recordCells(row, columns) + '</tr>').join('') +
       '</tbody></table></div>' +
       '<div class="table-footer"><p>Showing ' + (start + 1) + '–' + Math.min(start + rows.length, allRows.length) + ' of ' + allRows.length + '</p>' +
       '<div class="pagination">' +
@@ -1114,6 +1379,7 @@ function renderRecordsTable(target, kind) {
       else openEditor();
     });
   });
+  enableReordering($('appView'), kind);
 }
 
 function renderDetail() {
@@ -1126,13 +1392,17 @@ function renderDetail() {
   }
   const linked = relatedRecords(row);
   const context = relationshipLabels(row);
+  const projectClient = projectClientName(row);
   target.innerHTML = '<section class="detail-drawer">' +
-    '<div class="detail-heading"><div><span class="eyebrow">' + esc(row.kind) + '</span><h2>' + esc(row.name) + '</h2><div class="detail-meta"><span>' + esc(row.ref || row.id) + '</span><span>·</span><span>' + esc(dateLabel(row.date)) + '</span><span class="status-badge ' + statusClass(row.status) + '">' + esc(row.status) + '</span></div></div>' +
+    '<div class="detail-heading"><div><span class="eyebrow">' + esc(row.kind) + '</span><h2>' + esc(row.name) + '</h2>' +
+      (row.kind === 'Projects' ? '<p class="detail-project-client">Client Name: ' + esc(projectClient || 'Not assigned') + '</p>' : '') +
+      '<div class="detail-meta"><span>' + esc(row.ref || row.id) + '</span><span>·</span><span>' + esc(dateLabel(row.date)) + '</span><span class="status-badge ' + statusClass(row.status) + '">' + esc(row.status) + '</span></div></div>' +
     '<button class="icon-button" type="button" data-close-detail aria-label="Close details">' + icon('x') + '</button></div>' +
     '<div class="detail-notes">' + esc(row.notes || 'No notes added for this record.') + '</div>' +
     '<div class="detail-context"><span class="eyebrow">CRM CONTEXT</span><div class="context-pills">' +
       (context.length ? context.map(item => '<span class="context-pill">' + esc(item) + '</span>').join('') : '<span class="context-muted">Choose a client, project or site to connect this record across the ERP.</span>') +
     '</div></div>' +
+    (row.kind === 'Drawings' ? '<section class="drawing-image-section"><div class="drawing-image-heading"><strong>Reference images</strong><small>Up to 1 MB per image</small></div><div id="drawingImageGallery" class="drawing-image-gallery"><span class="muted">Loading images…</span></div></section>' : '') +
     (linked.length ? '<div><span class="eyebrow">CONNECTED RECORDS · ' + linked.length + '</span><div class="activity-list">' + linked.slice(0, 8).map(item =>
       '<button class="activity-row activity-button" type="button" data-related-id="' + item.id + '"><span class="activity-icon">' + icon(moduleDefinition(item.kind).icon) + '</span><span class="activity-copy"><strong>' + esc(item.name) + '</strong><small>' + esc(item.kind) + ' · ' + esc(dateLabel(item.date)) + '</small></span><span class="activity-amount">' + money(item.amount) + '</span></button>'
     ).join('') + '</div></div>' : '<div class="detail-empty">No connected records yet. Add a client, project or site relationship and this panel will update automatically.</div>') +
@@ -1140,12 +1410,45 @@ function renderDetail() {
   mountIcons(target);
   const close = target.querySelector('[data-close-detail]');
   if (close) close.onclick = () => { state.detailId = null; renderDetail(); };
+  if (row.kind === 'Drawings') loadDrawingImages(row.id);
   $$('[data-related-id]', target).forEach(button => {
     button.onclick = () => {
       const linkedRecord = getRecord(button.dataset.relatedId);
       if (linkedRecord) navigate(linkedRecord.kind, { detailId: linkedRecord.id });
     };
   });
+}
+
+async function loadDrawingImages(recordId) {
+  try {
+    const images = await request('records/' + recordId + '/images');
+    if (Number(state.detailId) !== Number(recordId)) return;
+    const gallery = $('drawingImageGallery');
+    if (!gallery) return;
+    gallery.innerHTML = images.length
+      ? images.map(image =>
+        '<article class="drawing-image-card"><a href="/api/drawing-images/' + image.id + '" target="_blank" rel="noopener"><img src="/api/drawing-images/' + image.id + '" alt="Reference image: ' + esc(image.fileName) + '" loading="lazy"></a>' +
+        '<div><span><strong>' + esc(image.fileName) + '</strong><small>' + Math.max(1, Math.ceil(image.bytes / 1024)) + ' KB</small></span><button class="row-action danger" type="button" data-delete-image="' + image.id + '" aria-label="Delete ' + esc(image.fileName) + '" title="Delete image">' + icon('trash-2') + '</button></div></article>'
+      ).join('')
+      : '<p class="drawing-image-empty">No reference images uploaded.</p>';
+    mountIcons(gallery);
+    $$('[data-delete-image]', gallery).forEach(button => {
+      button.onclick = async () => {
+        const accepted = await askConfirm('Delete this image?', 'This removes the reference image from this drawing.');
+        if (!accepted) return;
+        try {
+          await request('records/' + recordId + '/images/' + button.dataset.deleteImage, { method: 'DELETE' });
+          await loadDrawingImages(recordId);
+        } catch (error) {
+          showToast('Image deletion failed', error.message, true);
+        }
+      };
+    });
+  } catch (error) {
+    if (Number(state.detailId) !== Number(recordId)) return;
+    const gallery = $('drawingImageGallery');
+    if (gallery) gallery.innerHTML = '<p class="drawing-image-error">Images could not be loaded: ' + esc(error.message) + '</p>';
+  }
 }
 
 function bindTableControls(kind, options = {}) {
@@ -1306,7 +1609,7 @@ function renderModule(kind) {
 
 function renderReports() {
   $('appView').innerHTML =
-    pageIntro('INSIGHTS STUDIO', 'Reports & analytics', 'Explore the signals already present in your records. Every chart below is calculated from the live workspace dataset.', buttonMarkup('Export report', 'exportReport', 'button-primary', 'download')) +
+    pageIntro('INSIGHTS STUDIO', 'Reports & analytics', 'Review live cash movement, project performance, client contracts, received payments and invoice due dates.', buttonMarkup('Export report', 'exportReport', 'button-primary', 'download')) +
     '<div class="dashboard-grid">' +
       '<section class="panel"><div class="panel-header"><div class="panel-heading"><h2>Cash movement</h2><p>Collections vs expenses over time</p></div><div class="panel-actions">' + chartToolbar() + '</div></div><div class="panel-body"><div id="reportCashChart" class="chart-wrap"></div></div></section>' +
       '<section class="panel"><div class="panel-header"><div class="panel-heading"><h2>Outstanding payments</h2><p>Unpaid invoice value by age</p></div></div><div class="panel-body" id="invoiceAging"></div></section>' +
@@ -1315,13 +1618,32 @@ function renderReports() {
       '<section class="panel"><div class="panel-header"><div class="panel-heading"><h2>Expense breakdown</h2><p>Top expense records by value</p></div></div><div class="panel-body" id="expenseBreakdown"></div></section>' +
       '<section class="panel"><div class="panel-header"><div class="panel-heading"><h2>Project portfolio</h2><p>Current project status distribution</p></div></div><div class="panel-body" id="reportPortfolio"></div></section>' +
     '</div>';
+  $('appView').insertAdjacentHTML('beforeend',
+    '<section class="panel client-ledger-panel"><div class="panel-header"><div class="panel-heading"><span class="eyebrow">CLIENT ACCOUNTS</span><h2>Contract and collection summary</h2><p>Lifetime contract values and confirmed payments grouped by client.</p></div><button class="button button-ghost button-sm" id="exportClientLedger" type="button">' + icon('download') + 'Export client summary</button></div>' +
+      '<div class="ledger-filters"><label>Activity from<input id="reportFrom" type="date" value="' + esc(state.reportFrom) + '"></label><label>Activity to<input id="reportTo" type="date" value="' + esc(state.reportTo) + '"></label><span>Filters history by transaction date and due schedule by invoice due date.</span></div>' +
+      '<div class="panel-body" id="clientLedgerTable"></div></section>' +
+    '<div class="dashboard-grid dashboard-grid-wide">' +
+      '<section class="panel"><div class="panel-header"><div class="panel-heading"><h2>Invoice due schedule</h2><p>Open invoice balances by due date. Payments linked to an invoice reduce its balance.</p></div></div><div class="panel-body" id="invoiceDueSchedule"></div></section>' +
+      '<section class="panel"><div class="panel-header"><div class="panel-heading"><h2 id="clientHistoryTitle">Client history</h2><p id="clientHistorySubtitle">Select a client in the summary to review connected records.</p></div></div><div class="panel-body" id="clientHistoryTable"></div></section>' +
+    '</div>');
 
   mountIcons($('appView'));
   renderCashChart($('reportCashChart'));
   renderInvoiceAging($('invoiceAging'));
   renderExpenseBreakdown($('expenseBreakdown'));
   renderPortfolio($('reportPortfolio'));
+  renderClientFinancialReport();
+  enableReordering($('appView'), 'Reports');
   $('exportReport').onclick = () => exportRecords('Dashboard', 'excel');
+  $('exportClientLedger').onclick = exportClientLedger;
+  $('reportFrom').onchange = event => {
+    state.reportFrom = event.target.value;
+    renderClientFinancialReport();
+  };
+  $('reportTo').onchange = event => {
+    state.reportTo = event.target.value;
+    renderClientFinancialReport();
+  };
   $$('[data-chart-range]').forEach(button => {
     button.onclick = () => {
       state.chartRange = button.dataset.chartRange;
@@ -1343,7 +1665,7 @@ function renderExpenseBreakdown(target) {
   target.innerHTML = '<div class="portfolio-list">' + rows.map(row =>
     '<button class="portfolio-row" type="button" data-expense-id="' + row.id + '">' +
       '<span class="portfolio-name"><strong>' + esc(row.name) + '</strong><small>' + esc(dateLabel(row.date)) + '</small></span>' +
-      '<span class="progress-track"><span style="width:' + Math.round((row.amount / max) * 100) + '%;background:var(--red)"></span></span>' +
+      '<progress class="progress-track progress-red" max="100" value="' + Math.round((row.amount / max) * 100) + '" aria-label="' + esc(row.name + ' expense amount') + '"></progress>' +
       '<span class="portfolio-value">' + esc(money(row.amount)) + '</span>' +
     '</button>'
   ).join('') + '</div>';
@@ -1351,26 +1673,178 @@ function renderExpenseBreakdown(target) {
 }
 
 function renderInvoiceAging(target) {
-  const invoices = recordKindRows('Invoices').filter(row => row.status !== 'Paid');
+  const payments = recordKindRows('Payments');
+  const invoices = recordKindRows('Invoices')
+    .map(invoice => ({ invoice, balance: invoiceBalance(invoice, payments) }))
+    .filter(item => item.balance > 0);
   if (!invoices.length) {
     target.innerHTML = emptyStateMarkup('No outstanding invoices', 'Paid invoices are not included in this view.', 'circle-check');
     return;
   }
-  const now = dateFromISO(todayISO());
+  const today = todayISO();
   const buckets = [
-    ['0–30 days', 0, 'green'],
-    ['31–60 days', 0, 'amber'],
-    ['61+ days', 0, 'red']
+    ['Not yet due', 0, 'green'],
+    ['Up to 30 days overdue', 0, 'amber'],
+    ['31+ days overdue', 0, 'red'],
+    ['Due date not set', 0, 'muted']
   ];
-  invoices.forEach(row => {
-    const age = Math.max(0, Math.floor((now - dateFromISO(row.date)) / 86400000));
-    const index = age > 60 ? 2 : age > 30 ? 1 : 0;
-    buckets[index][1] += Number(row.amount) || 0;
+  invoices.forEach(({ invoice, balance }) => {
+    if (!invoice.due_date) {
+      buckets[3][1] += balance;
+      return;
+    }
+    const daysUntilDue = Math.floor((dateFromISO(invoice.due_date) - dateFromISO(today)) / 86400000);
+    const index = daysUntilDue >= 0 ? 0 : daysUntilDue >= -30 ? 1 : 2;
+    buckets[index][1] += balance;
   });
   const max = Math.max(1, ...buckets.map(bucket => bucket[1]));
   target.innerHTML = '<div class="portfolio-list">' + buckets.map(bucket =>
-    '<div class="portfolio-row"><span class="portfolio-name"><strong>' + bucket[0] + '</strong><small>Outstanding invoice value</small></span><span class="progress-track"><span style="width:' + Math.round((bucket[1] / max) * 100) + '%;background:var(--' + bucket[2] + ')"></span></span><span class="portfolio-value">' + money(bucket[1]) + '</span></div>'
+    '<div class="portfolio-row"><span class="portfolio-name"><strong>' + bucket[0] + '</strong><small>Outstanding invoice balance</small></span><progress class="progress-track progress-' + bucket[2] + '" max="100" value="' + Math.round((bucket[1] / max) * 100) + '" aria-label="' + esc(bucket[0] + ' balance') + '"></progress><span class="portfolio-value">' + money(bucket[1]) + '</span></div>'
   ).join('') + '</div>';
+}
+
+function reportClientGroups() {
+  const groups = new Map();
+  recordKindRows('Clients').forEach(client => {
+    const key = client.name.trim().replace(/\s+/g, ' ').toLowerCase();
+    if (!groups.has(key)) groups.set(key, { key, name: client.name.trim(), clientIds: new Set() });
+    groups.get(key).clientIds.add(Number(client.id));
+  });
+
+  return Array.from(groups.values()).map(group => {
+    group.projects = recordKindRows('Projects').filter(project => group.clientIds.has(Number(project.client)));
+    group.projectIds = new Set(group.projects.map(project => Number(project.id)));
+    group.records = state.all.filter(row => row.kind !== 'Clients' && (
+      group.clientIds.has(Number(row.client)) ||
+      group.projectIds.has(Number(row.project))
+    ));
+    group.payments = group.records.filter(row => row.kind === 'Payments');
+    group.receivedPayments = group.payments.filter(row => ['Posted', 'Paid', 'Reconciled'].includes(row.status));
+    group.invoices = group.records.filter(row => row.kind === 'Invoices');
+    group.contractValue = sumRows(group.projects.filter(project => project.status !== 'Cancelled'));
+    group.received = sumRows(group.receivedPayments);
+    group.contractDue = Math.max(0, group.contractValue - group.received);
+    group.invoiceDue = group.invoices.reduce((total, invoice) => total + invoiceBalance(invoice, group.payments), 0);
+    group.unallocatedReceipts = sumRows(group.receivedPayments.filter(payment => !payment.invoice));
+    return group;
+  }).sort((left, right) => left.name.localeCompare(right.name));
+}
+
+function invoiceBalance(invoice, payments) {
+  if (['Draft', 'Paid', 'Cancelled'].includes(invoice.status)) return 0;
+  const received = sumRows(payments.filter(payment =>
+    Number(payment.invoice) === Number(invoice.id) &&
+    ['Posted', 'Paid', 'Reconciled'].includes(payment.status)
+  ));
+  return Math.max(0, Number(invoice.amount || 0) - received);
+}
+
+function reportDateMatches(value) {
+  if (!value) return !state.reportFrom && !state.reportTo;
+  return (!state.reportFrom || value >= state.reportFrom) &&
+    (!state.reportTo || value <= state.reportTo);
+}
+
+function renderClientFinancialReport() {
+  const groups = reportClientGroups();
+  if (!groups.some(group => group.key === state.reportClientKey)) {
+    state.reportClientKey = groups[0]?.key || '';
+  }
+
+  const ledger = $('clientLedgerTable');
+  if (!ledger) return;
+  if (!groups.length) {
+    ledger.innerHTML = emptyStateMarkup('No client-linked projects yet', 'Add a Client Name to a project to build a client-wise contract and payment history.', 'users');
+    $('invoiceDueSchedule').innerHTML = emptyStateMarkup('No invoice due dates yet', 'Invoices with due dates will appear here.', 'calendar');
+    $('clientHistoryTable').innerHTML = emptyStateMarkup('No client history yet', 'Select a client to see its date-wise project and financial activity.', 'activity');
+    return;
+  }
+
+  ledger.innerHTML = '<div class="ledger-note">Received totals include Posted, Paid and Reconciled payments. Link a payment to its invoice to calculate invoice-level balances; unlinked receipts still count against the contract balance.</div>' +
+    '<div class="table-wrap"><table class="data-table ledger-table"><thead><tr><th>Client</th><th>Projects</th><th>Contract value</th><th>Received</th><th>Contract due</th><th>Invoice due</th><th>Unallocated</th></tr></thead><tbody>' +
+      groups.map(group =>
+        '<tr class="' + (group.key === state.reportClientKey ? 'ledger-selected' : '') + '" data-sort-id="' + esc(group.key) + '">' +
+          '<td><button class="ledger-client-button" data-report-client="' + esc(group.key) + '" type="button">' + esc(group.name) + '</button></td>' +
+          '<td>' + group.projects.length + '</td><td>' + money(group.contractValue) + '</td><td>' + money(group.received) + '</td>' +
+          '<td class="ledger-balance">' + money(group.contractDue) + '</td><td>' + money(group.invoiceDue) + '</td><td>' + money(group.unallocatedReceipts) + '</td>' +
+        '</tr>'
+      ).join('') +
+    '</tbody></table></div>';
+
+  const invoiceRows = groups.flatMap(group => group.invoices
+    .map(invoice => ({ group, invoice, balance: invoiceBalance(invoice, group.payments) }))
+    .filter(item => item.balance > 0 && item.invoice.due_date && reportDateMatches(item.invoice.due_date))
+  ).sort((left, right) =>
+    left.invoice.due_date.localeCompare(right.invoice.due_date) ||
+    left.group.name.localeCompare(right.group.name)
+  );
+  const undatedInvoiceCount = groups.reduce((count, group) =>
+    count + group.invoices.filter(invoice => invoiceBalance(invoice, group.payments) > 0 && !invoice.due_date).length, 0
+  );
+  const schedule = $('invoiceDueSchedule');
+  schedule.innerHTML = (undatedInvoiceCount
+    ? '<div class="ledger-note">' + undatedInvoiceCount + ' outstanding invoice' + (undatedInvoiceCount === 1 ? ' has' : 's have') + ' no due date and is not included in this dated schedule.</div>'
+    : '') + (invoiceRows.length
+    ? '<div class="table-wrap"><table class="data-table ledger-table"><thead><tr><th>Due date</th><th>Client</th><th>Invoice</th><th>Project</th><th>Amount due</th></tr></thead><tbody>' +
+      invoiceRows.map(item => {
+        const overdue = item.invoice.due_date && item.invoice.due_date < todayISO();
+        return '<tr data-sort-id="' + item.invoice.id + '"><td><span class="status-badge ' + (overdue ? 'overdue' : item.invoice.due_date ? 'active' : 'pending') + '">' +
+          dateLabel(item.invoice.due_date) + '</span></td><td>' + esc(item.group.name) +
+          '</td><td>' + esc(item.invoice.name) + '</td><td>' + esc(getRecord(item.invoice.project)?.name || '—') +
+          '</td><td class="ledger-balance">' + money(item.balance) + '</td></tr>';
+      }).join('') +
+      '</tbody></table></div>'
+    : '<div class="empty-state compact-empty"><strong>No dated invoices in this range</strong><p>Adjust the dates or review invoice statuses.</p></div>');
+
+  const selected = groups.find(group => group.key === state.reportClientKey);
+  $('clientHistoryTitle').textContent = selected.name + ' — complete history';
+  $('clientHistorySubtitle').textContent = selected.projects.length + ' linked project' + (selected.projects.length === 1 ? '' : 's') + '; transactions shown by activity date.';
+  const history = selected.records.filter(row => reportDateMatches(row.date))
+    .sort((left, right) => left.date.localeCompare(right.date) || left.id - right.id);
+  $('clientHistoryTable').innerHTML = history.length
+    ? '<div class="table-wrap"><table class="data-table ledger-table"><thead><tr><th>Date</th><th>Type</th><th>Record</th><th>Project</th><th>Due date</th><th>Amount</th><th>Status</th></tr></thead><tbody>' +
+      history.map(row =>
+        '<tr data-sort-id="' + row.id + '"><td>' + dateLabel(row.date) + '</td><td>' + esc(row.kind) + '</td><td><strong>' + esc(row.name) + '</strong>' +
+        (row.ref ? '<small class="ledger-ref">' + esc(row.ref) + '</small>' : '') + '</td><td>' +
+        esc(row.kind === 'Projects' ? row.name : getRecord(row.project)?.name || '—') + '</td><td>' +
+        (row.kind === 'Invoices' ? (row.due_date ? dateLabel(row.due_date) : 'Not set') : '—') +
+        '</td><td>' + money(row.amount) + '</td><td><span class="status-badge ' + statusClass(row.status) + '">' + esc(row.status) + '</span></td></tr>'
+      ).join('') +
+      '</tbody></table></div>'
+    : emptyStateMarkup('No records in this date range', 'Adjust the activity dates to see this client’s history.', 'activity');
+
+  $$('[data-report-client]', ledger).forEach(button => {
+    button.onclick = () => {
+      state.reportClientKey = button.dataset.reportClient;
+      renderClientFinancialReport();
+    };
+  });
+  enableReordering($('appView'), 'Reports');
+}
+
+function exportClientLedger() {
+  const groups = reportClientGroups();
+  if (!groups.length) {
+    showToast('Nothing to export', 'Add a client-linked project first.', true);
+    return;
+  }
+  const columns = ['Client', 'Projects', 'Contract value', 'Received', 'Contract due', 'Invoice due', 'Unallocated receipts'];
+  const rows = groups.map(group => [
+    group.name,
+    group.projects.length,
+    (group.contractValue / 100).toFixed(2),
+    (group.received / 100).toFixed(2),
+    (group.contractDue / 100).toFixed(2),
+    (group.invoiceDue / 100).toFixed(2),
+    (group.unallocatedReceipts / 100).toFixed(2)
+  ]);
+  const csv = value => '"' + String(value ?? '').replace(/^[\s]*[=+@-]/, "'$&").replaceAll('"', '""') + '"';
+  const blob = new Blob(['\ufeff' + [columns, ...rows].map(row => row.map(csv).join(',')).join('\n')], { type: 'text/csv;charset=utf-8' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'client-financial-summary.csv';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
 
 function buildInsights() {
@@ -1408,6 +1882,7 @@ function renderAssistant() {
 
   mountIcons($('appView'));
   $('assistantSettings').onclick = () => navigate('Settings');
+  enableReordering($('appView'), 'Assistant');
 }
 
 function notifications() {
@@ -1419,7 +1894,12 @@ function notifications() {
   const unpaid = state.all.filter(row => row.kind === 'Invoices' && row.status !== 'Paid');
   const visits = state.all.filter(row => row.kind === 'Site Visits' && row.date === today);
   const approvals = state.all.filter(row => ['Invoices', 'Quotations'].includes(row.kind) && row.status === 'Pending');
-  const upcoming = state.all.filter(row => ['Tasks', 'Site Visits'].includes(row.kind) && row.date > today && row.date <= isoFromDate(nextWeek));
+  const upcoming = state.all.filter(row =>
+    ['Tasks', 'Site Visits'].includes(row.kind) &&
+    row.date > today &&
+    row.date <= isoFromDate(nextWeek) &&
+    !['Completed', 'Cancelled'].includes(row.status)
+  );
   if (overdue.length) items.push({ icon: 'alert-triangle', tone: 'red', title: overdue.length + ' overdue task' + (overdue.length === 1 ? '' : 's'), detail: 'Review task owners and dates.', kind: 'Tasks' });
   if (unpaid.length) items.push({ icon: 'file-text', tone: 'amber', title: unpaid.length + ' unpaid invoice' + (unpaid.length === 1 ? '' : 's'), detail: money(sumRows(unpaid)) + ' outstanding.', kind: 'Invoices' });
   if (visits.length) items.push({ icon: 'map-pin', tone: 'blue', title: visits.length + ' site visit' + (visits.length === 1 ? '' : 's') + ' today', detail: 'Open the site visit schedule.', kind: 'Site Visits' });
@@ -1446,6 +1926,7 @@ function updateNotificationBadge() {
   $('notificationSubtitle').textContent = items.length ? items.length + ' live alert' + (items.length === 1 ? '' : 's') : 'Live workspace alerts';
   $('notificationList').innerHTML = notificationMarkup(items);
   mountIcons($('notificationList'));
+  enableReordering($('notificationPanel'), 'Notifications');
   $$('[data-notification-kind]', $('notificationList')).forEach(button => {
     button.onclick = () => {
       closeFloatingPanels();
@@ -1464,6 +1945,7 @@ function renderNotificationsPage() {
   $$('[data-notification-kind]', $('appView')).forEach(button => {
     button.onclick = () => navigate(button.dataset.notificationKind);
   });
+  enableReordering($('appView'), 'Notifications');
 }
 
 function renderSettings() {
@@ -1471,7 +1953,7 @@ function renderSettings() {
     pageIntro('WORKSPACE CONFIGURATION', 'Settings', 'Tune local workspace preferences without changing the underlying business records.', '') +
     '<div class="settings-grid">' +
       '<section class="panel settings-card"><h2>Appearance</h2><p>Keep the workspace comfortable for long operational sessions.</p>' +
-        '<div class="setting-row"><span><strong>Classic palette</strong><small>Warm ivory, navy and brass across the workspace.</small></span><span class="status-badge active">Active</span></div>' +
+        '<div class="setting-row"><span><strong>Light-blue workspace</strong><small>White surfaces, blue accents and consistent light mode.</small></span><span class="status-badge active">Active</span></div>' +
         '<div class="setting-row"><span><strong>Collapsed navigation</strong><small>Give tables more horizontal space.</small></span><label class="switch"><input id="collapsedNavSwitch" type="checkbox"><span></span></label></div>' +
       '</section>' +
       '<section class="panel settings-card"><h2>Data workspace</h2><p>These values describe the current local deployment.</p>' +
@@ -1492,6 +1974,7 @@ function renderSettings() {
   collapsedSwitch.checked = $('appShell').classList.contains('sidebar-collapsed');
   collapsedSwitch.onchange = () => toggleSidebar(collapsedSwitch.checked);
   $('settingsExport').onclick = () => exportRecords('Dashboard', 'csv');
+  enableReordering($('appView'), 'Settings');
 }
 
 function renderDetailAfterNavigation() {
@@ -1501,11 +1984,14 @@ function renderDetailAfterNavigation() {
 function configureEditorForKind(kind, record = null, globalCreate = false) {
   const form = $('recordForm');
   const definition = moduleDefinition(kind);
-  const fields = new Set(definition.fields || []);
-  fields.add('name');
-  fields.add('date');
-  fields.add('status');
-  fields.add('notes');
+  const dueDateOnlyEdit = kind === 'Invoices' && Boolean(record);
+  const fields = new Set(dueDateOnlyEdit ? ['due_date'] : definition.fields || []);
+  if (!dueDateOnlyEdit) {
+    fields.add('name');
+    fields.add('date');
+    fields.add('status');
+    fields.add('notes');
+  }
   form.querySelectorAll('[data-form-field]').forEach(wrapper => {
     const field = wrapper.dataset.formField;
     wrapper.hidden = field === 'kind' ? !globalCreate : !fields.has(field);
@@ -1514,9 +2000,10 @@ function configureEditorForKind(kind, record = null, globalCreate = false) {
   const labels = {
     name: kind === 'Clients' ? 'Client name' : kind === 'Projects' ? 'Project name' : kind === 'Sites' ? 'Site name' :
       kind === 'Daily Progress' ? 'Progress title' : kind === 'Drawings' ? 'Drawing title' : 'Record name',
-    client: 'Client relationship',
+    clientName: 'Client Name',
     project: 'Project relationship',
-    site: 'Site relationship',
+    invoice: 'Invoice (optional)',
+    due_date: 'Due date',
     amount: kind === 'Projects' ? 'Contract value (INR)' : kind === 'Materials' ? 'Estimated value (INR)' : 'Amount (INR)',
     date: kind === 'Site Visits' ? 'Visit date' : kind === 'Daily Progress' ? 'Progress date' : 'Date',
     status: kind === 'Tasks' ? 'Task status' : kind === 'Invoices' ? 'Invoice status' : 'Status',
@@ -1538,11 +2025,13 @@ function configureEditorForKind(kind, record = null, globalCreate = false) {
   form.elements.notes.placeholder = kind === 'Daily Progress' ? 'What changed on site today?' : 'Add context, next steps or site notes...';
   form.elements.amount.required = ['Payments', 'Expenses', 'Invoices'].includes(kind);
   form.elements.ref.required = ['Payments', 'Expenses', 'Invoices'].includes(kind);
-  ['client', 'project', 'site'].forEach(field => {
-    form.elements[field].required = ['Payments', 'Expenses', 'Invoices'].includes(kind);
-  });
-  $('formTitle').textContent = record ? 'Edit ' + singular(kind) : (globalCreate ? 'New record' : definition.action);
-  $('formSubtitle').textContent = record ? 'Update this record and its connected CRM context.' : definition.action + ' with fields tailored for ' + kind + '. Linked records update across the workspace automatically.';
+  form.elements.clientName.required = kind === 'Projects';
+  form.elements.project.required = ['Payments', 'Expenses', 'Invoices'].includes(kind);
+  form.elements.due_date.required = kind === 'Invoices';
+  $('formTitle').textContent = dueDateOnlyEdit ? 'Update invoice due date' : record ? 'Edit ' + singular(kind) : (globalCreate ? 'New record' : definition.action);
+  $('formSubtitle').textContent = dueDateOnlyEdit
+    ? 'Invoice values are locked; only the due date can be updated.'
+    : record ? 'Update this record and its connected CRM context.' : definition.action + ' with fields tailored for ' + kind + '. Linked records update across the workspace automatically.';
 }
 
 function openEditor(record = null, defaultKind = '') {
@@ -1551,12 +2040,13 @@ function openEditor(record = null, defaultKind = '') {
   $('formError').textContent = '';
   form.elements.id.value = record?.id || '';
   populateKindOptions();
-  const kind = record?.kind || (recordKinds.includes(defaultKind) ? defaultKind : 'Clients');
+  const kind = record?.kind || (selectableRecordKinds.includes(defaultKind) ? defaultKind : 'Projects');
   form.elements.kind.value = kind;
   configureEditorForKind(kind, record, !record && !defaultKind);
   form.elements.name.value = record?.name || '';
   form.elements.amount.value = record ? (Number(record.amount) / 100).toFixed(2) : '';
   form.elements.date.value = record?.date || todayISO();
+  form.elements.due_date.value = record?.due_date || '';
   form.elements.status.value = record?.status || moduleDefinition(kind).statuses[0];
   form.elements.ref.value = record?.ref || '';
   form.elements.notes.value = record?.notes || '';
@@ -1566,51 +2056,38 @@ function openEditor(record = null, defaultKind = '') {
 }
 
 function populateKindOptions() {
-  $('recordForm').elements.kind.innerHTML = recordKinds.map(kind => '<option value="' + esc(kind) + '">' + esc(kind) + '</option>').join('');
+  $('recordForm').elements.kind.innerHTML = selectableRecordKinds.map(kind => '<option value="' + esc(kind) + '">' + esc(kind) + '</option>').join('');
 }
 
 function fillRelationshipOptions(record = null) {
   const form = $('recordForm');
-  const current = {
-    client: record?.client || form.elements.client.value || '',
-    project: record?.project || form.elements.project.value || '',
-    site: record?.site || form.elements.site.value || ''
-  };
-  const clientId = Number(current.client) || 0;
-  const projectId = Number(current.project) || 0;
-  const options = [
-    ['client', 'Clients'],
-    ['project', 'Projects'],
-    ['site', 'Sites']
-  ];
-  options.forEach(([field, kind]) => {
-    const select = form.elements[field];
-    const selected = current[field];
-    let rows = recordKindRows(kind);
-    if (field === 'project' && clientId) {
-      rows = rows.filter(row => !row.client || Number(row.client) === clientId || Number(row.id) === projectId);
-    }
-    if (field === 'site') {
-      rows = rows.filter(row => (!projectId || !row.project || Number(row.project) === projectId || Number(row.id) === Number(current.site)) &&
-        (!clientId || !row.client || Number(row.client) === clientId || Number(row.id) === Number(current.site)));
-    }
-    select.innerHTML = '<option value="">Not selected</option>' +
-      rows.map(row => '<option value="' + row.id + '">' + esc(row.name) + '</option>').join('');
-    select.value = selected;
-  });
+  const currentProject = record?.project || form.elements.project.value || '';
+  const currentInvoice = record?.invoice || form.elements.invoice.value || '';
+  const linkedClient = record?.client ? getRecord(record.client) : null;
+  form.elements.client.value = record?.client || '';
+  form.elements.site.value = record?.site || '';
+  if (record?.kind === 'Projects') form.elements.clientName.value = linkedClient?.name || '';
+  $('clientNameOptions').innerHTML = Array.from(new Map(
+    recordKindRows('Clients')
+      .map(row => [row.name.trim().replace(/\s+/g, ' ').toLowerCase(), row.name.trim().replace(/\s+/g, ' ')])
+      .filter(([key]) => key)
+  ).values()).sort((left, right) => left.localeCompare(right)).map(name =>
+    '<option value="' + esc(name) + '"></option>'
+  ).join('');
+  const project = form.elements.project;
+  project.innerHTML = '<option value="">Not selected</option>' +
+    recordKindRows('Projects').map(row => '<option value="' + row.id + '">' + esc(row.name) + '</option>').join('');
+  project.value = currentProject;
+  populateInvoiceOptions(currentProject, currentInvoice);
 }
 
-function syncRelationships() {
-  const form = $('recordForm');
-  const site = getRecord(form.elements.site.value);
-  if (site?.project) form.elements.project.value = site.project;
-  const selectedProject = getRecord(form.elements.project.value);
-  if (selectedProject?.client) form.elements.client.value = selectedProject.client;
-  fillRelationshipOptions({
-    client: form.elements.client.value,
-    project: form.elements.project.value,
-    site: form.elements.site.value
-  });
+function populateInvoiceOptions(projectId = '', selectedInvoice = '') {
+  const invoice = $('recordForm').elements.invoice;
+  invoice.innerHTML = '<option value="">Not linked</option>' +
+    recordKindRows('Invoices')
+      .filter(row => row.status !== 'Cancelled' && (!projectId || Number(row.project) === Number(projectId)))
+      .map(row => '<option value="' + row.id + '">' + esc(row.name) + '</option>').join('');
+  invoice.value = selectedInvoice;
 }
 
 async function submitRecord(event) {
@@ -1620,19 +2097,51 @@ async function submitRecord(event) {
   record.kind = form.elements.kind.value;
   record.id = Number(record.id) || null;
   record.amount = Math.round(Number(record.amount || 0) * 100);
-  ['client', 'project', 'site'].forEach(field => {
+  const drawingFiles = Array.from(form.elements.drawingImages.files || []);
+  delete record.drawingImages;
+  const allowedImageTypes = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
+  const invalidImage = drawingFiles.find(file => file.size > 1048576 || !allowedImageTypes.includes(file.type));
+  if (invalidImage) {
+    $('formError').textContent = invalidImage.size > 1048576
+      ? 'Each reference image must be 1 MB or smaller.'
+      : 'Use a PNG, JPG, WebP or GIF reference image.';
+    return;
+  }
+  ['client', 'project', 'site', 'invoice'].forEach(field => {
     record[field] = Number(record[field]) || null;
   });
   const submit = form.querySelector('button[type="submit"]');
   submit.disabled = true;
   $('formError').textContent = '';
+  let recordSaved = false;
   try {
-    await request('records', { method: 'POST', body: JSON.stringify(record) });
+    const result = await request('records', { method: 'POST', body: JSON.stringify(record) });
+    recordSaved = true;
+    const wasNewRecord = !record.id;
+    record.id = result.id;
+    form.elements.id.value = String(result.id);
+    for (const file of drawingFiles) {
+      await request('records/' + result.id + '/images', {
+        method: 'POST',
+        headers: {
+          'Content-Type': file.type,
+          'X-File-Name': encodeURIComponent(file.name)
+        },
+        body: file
+      });
+    }
     $('editorDialog').close();
     await loadData();
-    showToast(record.id ? 'Record updated' : 'Record created', 'The workspace is up to date.');
+    showToast(
+      wasNewRecord ? 'Record created' : 'Record updated',
+      result.followUpTaskId
+        ? 'A follow-up task is scheduled for 14 days from today and linked to this client.'
+        : 'The workspace is up to date.'
+    );
   } catch (error) {
-    $('formError').textContent = error.message;
+    $('formError').textContent = recordSaved && record.kind === 'Drawings'
+      ? 'Drawing saved, but an image upload failed: ' + error.message
+      : error.message;
   } finally {
     submit.disabled = false;
   }
@@ -1674,8 +2183,12 @@ function exportRecords(kind, format = 'csv') {
     showToast('Nothing to export', 'Adjust the filters or create records first.', true);
     return;
   }
-  const columns = ['id', 'kind', 'name', 'amount', 'date', 'status', 'ref', 'notes'];
-  const values = row => columns.map(key => key === 'amount' ? (Number(row[key] || 0) / 100).toFixed(2) : row[key] ?? '');
+  const columns = ['id', 'kind', 'name', 'client', 'project', 'invoice', 'amount', 'date', 'due_date', 'status', 'ref', 'notes'];
+  const values = row => columns.map(key => {
+    if (key === 'amount') return (Number(row[key] || 0) / 100).toFixed(2);
+    if (['client', 'project', 'invoice'].includes(key)) return getRecord(row[key])?.name || '';
+    return row[key] ?? '';
+  });
   let blob;
   let filename;
   if (format === 'excel') {
@@ -1704,7 +2217,7 @@ function showToast(title, message, error = false) {
   setTimeout(() => toast.remove(), 4200);
 }
 
-function applyClassicTheme() {
+function applyLightTheme() {
   document.body.classList.remove('dark');
   localStorage.setItem('theme', 'light');
 }
@@ -1740,7 +2253,7 @@ function commandItems() {
   const modules = navGroups.flatMap(group => group.items.map(item => ({ label: item[0], view: item[1], icon: item[2], detail: 'Open module' })));
   return [
     { label: 'New record', action: () => openEditor(), icon: 'plus', detail: 'Create a structured business record' },
-    { label: 'Export current view', action: () => exportRecords(recordKinds.includes(state.current) ? state.current : 'Dashboard', 'csv'), icon: 'download', detail: 'Download the current records as CSV' },
+    { label: 'Export current view', action: () => exportRecords(selectableRecordKinds.includes(state.current) ? state.current : 'Dashboard', 'csv'), icon: 'download', detail: 'Download the current records as CSV' },
     ...modules.map(item => ({ ...item, action: () => navigate(item.view) }))
   ];
 }
@@ -1765,9 +2278,10 @@ function renderCommands() {
 }
 
 function wireStaticControls() {
+  initializeReordering();
   populateKindOptions();
   renderNav();
-  applyClassicTheme();
+  applyLightTheme();
   toggleSidebar(localStorage.getItem('sidebarCollapsed') === '1');
   $('quickCreate').onclick = () => openEditor();
   $('mobileMenu').onclick = () => toggleMobileMenu();
@@ -1805,9 +2319,22 @@ function wireStaticControls() {
     configureEditorForKind(event.target.value, null, true);
     fillRelationshipOptions();
   };
-  $('recordForm').elements.client.onchange = syncRelationships;
-  $('recordForm').elements.site.onchange = syncRelationships;
-  $('recordForm').elements.project.onchange = syncRelationships;
+  $('recordForm').elements.project.onchange = () => {
+    $('recordForm').elements.client.value = '';
+    $('recordForm').elements.site.value = '';
+    const project = $('recordForm').elements.project.value;
+    const selectedInvoice = getRecord($('recordForm').elements.invoice.value);
+    const invoiceId = selectedInvoice && Number(selectedInvoice.project) === Number(project) ? selectedInvoice.id : '';
+    populateInvoiceOptions(project, invoiceId);
+  };
+  $('recordForm').elements.invoice.onchange = () => {
+    const invoice = getRecord($('recordForm').elements.invoice.value);
+    if (!invoice) return;
+    $('recordForm').elements.project.value = invoice.project || '';
+    $('recordForm').elements.client.value = invoice.client || '';
+    $('recordForm').elements.site.value = '';
+    populateInvoiceOptions(invoice.project, invoice.id);
+  };
   $('confirmCancel').onclick = () => finishConfirm(false);
   $('confirmAccept').onclick = () => finishConfirm(true);
   $('commandInput').oninput = renderCommands;
@@ -1860,4 +2387,10 @@ function wireStaticControls() {
 
 wireStaticControls();
 loadData();
+setInterval(() => {
+  if (!document.hidden && !$('editorDialog').open) loadData();
+}, 15000);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && !$('editorDialog').open) loadData();
+});
 

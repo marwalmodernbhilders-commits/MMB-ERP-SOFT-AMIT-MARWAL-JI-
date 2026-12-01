@@ -23,12 +23,6 @@
         </button>
       </div>
 
-      <button id="workspaceSwitcher" class="workspace-switcher" type="button" aria-label="Current workspace">
-        <span class="workspace-avatar">M</span>
-        <span class="workspace-copy"><strong>Marwal HQ</strong><small>Construction operations</small></span>
-        <span class="workspace-chevron" data-icon="chevron-down"></span>
-      </button>
-
       <nav id="nav" class="nav"></nav>
 
       <div class="sidebar-footer">
@@ -116,17 +110,21 @@
         <button id="closeEditor" class="icon-button" type="button" aria-label="Close record form"><span data-icon="x"></span></button>
       </div>
       <input type="hidden" name="id">
+      <input type="hidden" name="client">
+      <input type="hidden" name="site">
       <div class="form-grid">
         <label class="field" data-form-field="kind"><span>Record type</span><select name="kind" required></select></label>
         <label class="field field-wide" data-form-field="name"><span data-field-label="name">Name / description</span><input name="name" required autocomplete="off" placeholder="e.g. Riverside Residency phase 2"></label>
-        <label class="field" data-form-field="client"><span data-field-label="client">Client</span><select name="client"></select></label>
+        <label class="field" data-form-field="clientName"><span data-field-label="clientName">Client Name</span><input name="clientName" list="clientNameOptions" autocomplete="off" placeholder="Enter or select a client name"><datalist id="clientNameOptions"></datalist></label>
         <label class="field" data-form-field="project"><span data-field-label="project">Project</span><select name="project"></select></label>
-        <label class="field" data-form-field="site"><span data-field-label="site">Site</span><select name="site"></select></label>
+        <label class="field" data-form-field="invoice"><span data-field-label="invoice">Invoice</span><select name="invoice"></select></label>
         <label class="field" data-form-field="amount"><span data-field-label="amount">Amount (INR)</span><input name="amount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></label>
         <label class="field" data-form-field="date"><span data-field-label="date">Date</span><input name="date" type="date" required></label>
+        <label class="field" data-form-field="due_date"><span data-field-label="due_date">Due date</span><input name="due_date" type="date"></label>
         <label class="field" data-form-field="status"><span data-field-label="status">Status</span><select name="status"></select></label>
         <label class="field" data-form-field="ref"><span data-field-label="ref">Reference</span><input name="ref" autocomplete="off" placeholder="Automatic if blank"></label>
         <label class="field field-wide" data-form-field="notes"><span data-field-label="notes">Notes</span><textarea name="notes" rows="4" placeholder="Add context, next steps or site notes..."></textarea></label>
+        <label class="field field-wide" data-form-field="drawingImages"><span>Reference images</span><input name="drawingImages" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple><small>Upload multiple PNG, JPG, WebP or GIF images; maximum 1 MB per image.</small></label>
       </div>
       <p id="formError" class="form-error" role="alert"></p>
       <div class="modal-footer">
