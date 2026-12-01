@@ -225,8 +225,8 @@ button {
   display: flex;
   min-height: 100vh;
   flex-direction: column;
-  padding: 12px;
-  gap: 10px;
+  padding: 0;
+  gap: 0;
 }
 
 .workspace-toolbar {
@@ -360,15 +360,13 @@ button {
   min-height: 440px;
   flex: 1;
   overflow: hidden;
-  border: 1px solid #dce5de;
-  border-radius: 12px;
   background: #fff;
 }
 
 .workspace-frame iframe {
   display: block;
   width: 100%;
-  height: calc(100vh - 92px);
+  height: 100vh;
   min-height: 440px;
   border: 0;
   background: #f5f7f4;
@@ -384,8 +382,8 @@ button {
   }
 
   .workspace-page {
-    padding: 8px;
-    gap: 8px;
+    padding: 0;
+    gap: 0;
   }
 
   .workspace-toolbar {
@@ -415,7 +413,7 @@ button {
   }
 
   .workspace-frame iframe {
-    height: calc(100vh - 140px);
+    height: 100vh;
     min-height: 420px;
   }
 }
